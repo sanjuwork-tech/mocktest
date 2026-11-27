@@ -121,7 +121,7 @@ const COMPARISON_ROWS: ({ feature: string } & Record<Col, string>)[] = [
   },
   {
     feature: "Free mock on OurMocks",
-    cuet: "Free full-length Test 1 in 12 subjects",
+    cuet: "Free full-length Test 1 in 13 subjects",
     iat: "In preparation; join the waitlist",
     nest: "In preparation; join the waitlist",
     comedk: "In preparation; join the waitlist",

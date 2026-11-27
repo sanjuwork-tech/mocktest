@@ -1,5 +1,6 @@
 "use client";
 
+import { attemptableMarks } from "@/lib/attempt-marks";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 
@@ -17,6 +18,7 @@ type Section = {
     questionCount: number;
     marksPerQuestion: number;
     penaltyPerQuestion: number;
+    optional?: boolean;
   };
 };
 
@@ -74,6 +76,8 @@ interface TestVersionData {
 
   // Publishing action state
   const [publishing, setPublishing] = useState(false);
+  // Only admins may publish; editors prepare drafts.
+  const [canPublish, setCanPublish] = useState(false);
   const [publishSuccess, setPublishSuccess] = useState(false);
   const [publishErrors, setPublishErrors] = useState<string[]>([]);
 
@@ -85,6 +89,7 @@ interface TestVersionData {
         const data = await res.json();
         setTest(data.test);
         setVersion(data.version);
+        setCanPublish(Boolean(data.canPublish));
         setSections(data.sections || []);
         setAssignments(data.assignments || []);
         if (data.sections?.length > 0) {
@@ -121,7 +126,7 @@ interface TestVersionData {
   if (unapproved.length > 0) {
     validationErrors.push(`${unapproved.length} assigned question(s) are not approved.`);
   }
-  const totalAssignedMarks = assignments.reduce((acc, curr) => acc + curr.marks, 0);
+  const totalAssignedMarks = attemptableMarks(sections, assignments);
   if (test && totalAssignedMarks !== test.totalMarks) {
     validationErrors.push(`Total marks mismatch: Assigned ${totalAssignedMarks} / Required ${test.totalMarks}.`);
   }
@@ -428,7 +433,7 @@ interface TestVersionData {
               Back to builder
             </Link>
 
-            {!version?.publishedAt && (
+            {!version?.publishedAt && canPublish && (
               <button
                 type="button"
                 disabled={!isPublishable || publishing}

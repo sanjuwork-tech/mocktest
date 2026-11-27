@@ -47,6 +47,10 @@ test("origin validation rejects missing and lookalike hosts", () => {
     assert.ok(!allowedOrigin(null));
     assert.ok(!allowedOrigin("https://app.ourmocks.example.evil.test"));
     assert.ok(!allowedOrigin("null"));
+    // Another project's Vercel deployment is a different site.
+    assert.ok(!allowedOrigin("https://someone-else.vercel.app"));
+    // Our own deployment still passes when the request host matches.
+    assert.ok(allowedOrigin("https://ourmocks-abc.vercel.app", "ourmocks-abc.vercel.app"));
   } finally {
     if (old === undefined) delete process.env.APP_ORIGIN;
     else process.env.APP_ORIGIN = old;

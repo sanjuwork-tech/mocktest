@@ -156,7 +156,7 @@
   color: var(--ink-2);
 }
 .footer-grid.sf-grid {
-  grid-template-columns: 1.4fr repeat(3, 1fr);
+  grid-template-columns: 1.4fr repeat(4, 1fr);
   gap: 32px;
 }
 .sf-grid nav a {

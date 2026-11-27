@@ -169,9 +169,10 @@ export async function PATCH(
         }
         out.push({ assignmentId: ans.assignmentId, status: "saved", sequence });
 
-        // Answer-change tracking: remember the first option chosen and count switches between options.
+        // Answer-change tracking: remember the first option chosen and count switches,
+        // including clearing a chosen option, so right-to-blank shows up in the analysis.
         const previous = typeof current?.value === "string" ? current.value : null;
-        if (ans.value !== null && ans.value !== previous) {
+        if (ans.value !== previous) {
           const switched = previous !== null ? 1 : 0;
           await tx
             .insert(attemptQuestionStatsTable)

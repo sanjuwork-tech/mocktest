@@ -15,10 +15,16 @@ export function tokenHash(token: string) {
 export function newSessionToken() {
   return randomBytes(32).toString("base64url");
 }
+/** Thrown when too many password hashes run at once; the API answers 503 so clients retry. */
+export class PasswordServiceBusy extends Error {
+  constructor() {
+    super("Sign-in is busy right now. Please try again in a few seconds.");
+  }
+}
 let concurrentHashes = 0;
 function derive(password: string, salt: string): Promise<Buffer> {
   if (concurrentHashes >= 3)
-    return Promise.reject(new Error("Password service busy"));
+    return Promise.reject(new PasswordServiceBusy());
   concurrentHashes++;
   return new Promise((resolve, reject) =>
     scrypt(
@@ -104,13 +110,6 @@ export function allowedOrigin(origin: string | null, requestHost?: string | null
       originUrl.hostname === "127.0.0.1" ||
       originUrl.hostname === "[::1]") &&
     (originUrl.protocol === "http:" || originUrl.protocol === "https:")
-  ) {
-    return true;
-  }
-
-  if (
-    originUrl.protocol === "https:" &&
-    (originUrl.hostname.endsWith(".vercel.app") || originUrl.hostname === "vercel.app")
   ) {
     return true;
   }

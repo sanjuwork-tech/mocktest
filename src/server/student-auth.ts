@@ -77,9 +77,15 @@ export async function exchangeGoogleCode(code: string, redirectUri: string) {
   const userData = (await userRes.json()) as {
     sub: string;
     email: string;
+    email_verified?: boolean;
     name?: string;
     picture?: string;
   };
+
+  // An unverified address could match someone else's account, so refuse it.
+  if (!userData.email || userData.email_verified !== true) {
+    throw new Error("Your Google account's email address is not verified.");
+  }
 
   return {
     providerId: userData.sub,

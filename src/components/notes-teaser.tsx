@@ -10,7 +10,7 @@ export function NotesTeaser() {
     <section className="nts page-shell" aria-labelledby="nts-title">
       <div className="nts-head">
         <div>
-          <h2 id="nts-title">Resources</h2>
+          <h2 id="nts-title">Notes</h2>
           <p>Subject notes for every exam we cover — ₹{NOTES_PRICE} each.</p>
         </div>
         <Link href="/notes" className="text-link">

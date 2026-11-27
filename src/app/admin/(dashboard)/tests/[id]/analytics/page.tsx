@@ -25,6 +25,7 @@ interface AnalyticsData {
     studentName: string;
     score: number;
     maxScore: number;
+    accuracy: number;
     submittedAt: string;
   }[];
 }
@@ -87,7 +88,7 @@ export default function AdminAnalyticsPage() {
         <div className="bg-white border rounded-xl p-6 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-slate-500">High Score</p>
-            <p className="text-3xl font-bold text-slate-900 mt-1">{data.highScore === -Infinity ? 0 : data.highScore}</p>
+            <p className="text-3xl font-bold text-slate-900 mt-1">{data.highScore ?? 0}</p>
           </div>
           <div className="p-3 bg-emerald-50 text-emerald-600 rounded-lg"><Trophy className="w-6 h-6" /></div>
         </div>
@@ -95,7 +96,7 @@ export default function AdminAnalyticsPage() {
         <div className="bg-white border rounded-xl p-6 shadow-sm flex items-center justify-between">
           <div>
             <p className="text-sm font-medium text-slate-500">Low Score</p>
-            <p className="text-3xl font-bold text-slate-900 mt-1">{data.lowScore === Infinity ? 0 : data.lowScore}</p>
+            <p className="text-3xl font-bold text-slate-900 mt-1">{data.lowScore ?? 0}</p>
           </div>
           <div className="p-3 bg-red-50 text-red-600 rounded-lg"><AlertTriangle className="w-6 h-6" /></div>
         </div>
@@ -124,7 +125,7 @@ export default function AdminAnalyticsPage() {
           <thead className="bg-slate-50 text-slate-500 text-sm">
             <tr>
               <th className="p-4 font-medium">Attempt ID</th>
-              <th className="p-4 font-medium">Student User ID</th>
+              <th className="p-4 font-medium">Student</th>
               <th className="p-4 font-medium text-right">Score</th>
               <th className="p-4 font-medium text-right">Accuracy</th>
               <th className="p-4 font-medium text-right">Submitted</th>
@@ -135,7 +136,7 @@ export default function AdminAnalyticsPage() {
             {data.recentAttempts.map((attempt: any) => (
               <tr key={attempt.id} className="hover:bg-slate-50 transition-colors">
                 <td className="p-4 font-mono text-slate-500">{attempt.id.split("-")[0]}...</td>
-                <td className="p-4 font-mono text-slate-600">{attempt.userId}</td>
+                <td className="p-4 text-slate-700">{attempt.studentName}</td>
                 <td className="p-4 text-right font-medium text-slate-900">{attempt.score}</td>
                 <td className="p-4 text-right text-slate-600">
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${

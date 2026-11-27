@@ -65,6 +65,7 @@ function Player({ attemptId }: { attemptId: string }) {
 
   // The save queue works from this mirror so in-flight requests always see the latest sequences.
   const answersRef = useRef(answers);
+  const saveSoon = useRef<ReturnType<typeof setTimeout> | null>(null);
   const writeAnswers = useCallback((update: (draft: Map<string, Answer>) => void) => {
     const next = new Map(answersRef.current);
     update(next);
@@ -198,14 +199,28 @@ function Player({ attemptId }: { attemptId: string }) {
   useEffect(() => {
     if (!data) return;
     // Unsent time goes out with keepalive when the tab hides or closes, so a reload loses nothing.
-    const sendNow = () => {
+    // On pagehide, answers still waiting for the 500 ms autosave go out too, or they'd be lost with the tab.
+    const sendNow = (withAnswers = false) => {
+      if (finished.current) return;
       const times = timer.current.takeDeltas(performance.now());
-      if (!times.length || finished.current) return;
+      const answers = withAnswers
+        ? [...pending.current].map(([assignmentId, a]) => ({
+            assignmentId,
+            value: a.value,
+            marked: a.marked,
+            expectedSequence: answersRef.current.get(assignmentId)?.sequence ?? 0,
+          }))
+        : [];
+      if (!times.length && !answers.length) return;
+      if (answers.length) {
+        if (saveSoon.current) clearTimeout(saveSoon.current);
+        pending.current.clear();
+      }
       fetch(`/api/attempts/${attemptId}/answers`, {
         method: "PATCH",
         keepalive: true,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ timing: times }),
+        body: JSON.stringify(answers.length ? { answers, timing: times } : { timing: times }),
       }).then(
         (r) => {
           if (!r.ok && r.status >= 500) timer.current.restore(times);
@@ -213,24 +228,26 @@ function Player({ attemptId }: { attemptId: string }) {
         () => timer.current.restore(times),
       );
     };
+    const onPageHide = () => sendNow(true);
     const onVisibility = () => {
       if (document.hidden) {
         timer.current.pause(performance.now());
+        // Save pending answers through the normal path, so the page stays in sync if the student returns.
+        if (pending.current.size) void flushRef.current();
         sendNow();
       } else timer.current.resume(performance.now());
     };
     document.addEventListener("visibilitychange", onVisibility);
-    window.addEventListener("pagehide", sendNow);
+    window.addEventListener("pagehide", onPageHide);
     const periodic = setInterval(() => void flushRef.current(), 20_000);
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
-      window.removeEventListener("pagehide", sendNow);
+      window.removeEventListener("pagehide", onPageHide);
       clearInterval(periodic);
     };
   }, [data, attemptId]);
 
   // Debounced autosave.
-  const saveSoon = useRef<ReturnType<typeof setTimeout> | null>(null);
   const queue = useCallback(
     (assignmentId: string, change: Partial<Answer>) => {
       const prev = answersRef.current.get(assignmentId) ?? { value: null, marked: false, sequence: 0 };
@@ -435,7 +452,9 @@ function Player({ attemptId }: { attemptId: string }) {
               className="student-secondary mark-button"
               onClick={() => {
                 queue(q.assignmentId, { marked: true });
-                if (!isLast) go(current + 1);
+                // On the last question there is no next one, so offer review and submit instead.
+                if (isLast) dialog.current?.showModal();
+                else go(current + 1);
               }}
             >
               <Flag size={16} /> Mark for Review &amp; Next
@@ -453,7 +472,13 @@ function Player({ attemptId }: { attemptId: string }) {
           </div>
         </section>
 
-        <aside className={`test-sidebar exam-palette${paletteOpen ? " is-open" : ""}`} aria-label="Question palette">
+        <aside
+          className={`test-sidebar exam-palette${paletteOpen ? " is-open" : ""}`}
+          aria-label="Question palette"
+          onKeyDown={(e) => {
+            if (e.key === "Escape" && paletteOpen) setPaletteOpen(false);
+          }}
+        >
           <div className="student-panel">
             <div className="section-heading">
               <h2>{section.name}</h2>

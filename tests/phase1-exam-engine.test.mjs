@@ -280,3 +280,20 @@ describe("Score calculator", async () => {
     assert.equal(r.hasError, true);
   });
 });
+
+describe("Publishing marks with NTA optional sections", async () => {
+  const { attemptableMarks } = await import("../src/lib/attempt-marks.ts");
+  const assign = (sectionId, n) => Array.from({ length: n }, () => ({ sectionId, marks: 5 }));
+  it("counts Section A plus one optional section, not all three", () => {
+    const sections = [
+      { id: "a", rules: { optional: false } },
+      { id: "b1", rules: { optional: true } },
+      { id: "b2", rules: { optional: true } },
+    ];
+    assert.equal(attemptableMarks(sections, [...assign("a", 15), ...assign("b1", 35), ...assign("b2", 35)]), 250);
+  });
+  it("adds every section of a normal paper", () => {
+    const sections = ["p", "c", "m", "b"].map((id) => ({ id, rules: {} }));
+    assert.equal(attemptableMarks(sections, sections.flatMap((s) => assign(s.id, 15))), 300);
+  });
+});

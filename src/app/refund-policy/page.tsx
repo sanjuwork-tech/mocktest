@@ -1,3 +1,4 @@
+import { POLICY_EFFECTIVE } from "@/app/privacy/legal";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/page-metadata";
 import { siteConfig } from "@/data/catalog";
@@ -22,7 +23,7 @@ export default function RefundPolicyPage() {
           <em>Fair, simple and in writing.</em>
         </h1>
         <p className="hero-copy">
-          Last updated: 5 November 2026. This policy covers payments for
+          Last updated: {POLICY_EFFECTIVE}. This policy covers payments for
           OurMocks test series. Paid enrolment has not opened yet; this policy
           applies to every purchase from the day it opens.
         </p>

@@ -31,7 +31,7 @@ export default function NotesHubPage() {
       />
       <section className="guide-hero page-shell">
         <Crumbs trail={TRAIL} />
-        <p className="eyebrow">Resources</p>
+        <p className="eyebrow">Notes</p>
         <h1>
           All your notes
           <br />

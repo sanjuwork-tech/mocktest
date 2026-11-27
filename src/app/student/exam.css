@@ -357,10 +357,14 @@ button.student-subject-card strong {
     max-height: 80vh;
     overflow-y: auto;
     transform: translateY(105%);
-    transition: transform 0.2s ease;
+    /* Hidden (not just moved off-screen) when closed, so keyboard focus can't land on its buttons. */
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
   }
   .exam-palette.is-open {
     transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease;
     box-shadow: 0 -12px 40px rgb(7 26 77 / 0.25);
   }
   .exam-palette .student-panel {

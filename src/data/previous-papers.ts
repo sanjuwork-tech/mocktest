@@ -55,7 +55,7 @@ export const previousPapers: PreviousPapers[] = [
     papers: [],
     alternatives: [
       "Use the official subject-wise syllabus as your checklist; questions follow the NCERT syllabus.",
-      "Practise full 50-question, 60-minute papers on the official pattern — Test 1 is free in 12 subjects on OurMocks.",
+      "Practise full 50-question, 60-minute papers on the official pattern — Test 1 is free in 13 subjects on OurMocks.",
       "Be careful with \"previous year paper\" PDFs from unofficial sites: they are often reconstructed from memory and may contain errors.",
     ],
     sources: [{ label: "CUET UG official website (NTA)", url: "https://cuet.nta.nic.in/" }],

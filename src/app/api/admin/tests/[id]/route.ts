@@ -35,7 +35,7 @@ export async function GET(
 ) {
   try {
     requireOrigin(request);
-    await requireAdmin(["editor", "admin"]);
+    const admin = await requireAdmin(["editor", "admin"]);
     const { id: testId } = await params;
 
     const db = requireDb();
@@ -163,6 +163,7 @@ export async function GET(
       version: latestVersion,
       sections,
       assignments: fullAssignments,
+      canPublish: admin.role === "admin",
     });
   } catch (e) {
     return apiError(e);

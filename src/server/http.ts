@@ -1,7 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
-import { allowedOrigin } from "./security";
+import { allowedOrigin, PasswordServiceBusy } from "./security";
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -74,6 +74,8 @@ export function json(value: unknown, status = 200) {
 export function apiError(error: unknown) {
   if (error instanceof ApiError)
     return json({ error: error.message }, error.status);
+  if (error instanceof PasswordServiceBusy)
+    return json({ error: error.message }, 503);
   const code =
     (error as { code?: string; cause?: { code?: string } })?.cause?.code ??
     (error as { code?: string })?.code;
@@ -91,6 +93,9 @@ export function apiError(error: unknown) {
     return json({ error: "That record already exists." }, 409);
   if (code === "23503")
     return json({ error: "This record is referenced by other data." }, 409);
+  // 22P02: a malformed id (e.g. not a UUID) in the URL, so nothing can match it.
+  if (code === "22P02")
+    return json({ error: "Not found." }, 404);
   if (code === "23514")
     return json({ error: "The record does not satisfy the data rules." }, 400);
   const requestId = randomUUID();

@@ -1,4 +1,4 @@
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { requireAdmin } from "@/server/auth";
 import { apiError, ApiError, json } from "@/server/http";
 import { requireDb } from "@/db/client";
@@ -6,6 +6,8 @@ import {
   attemptsTable,
   attemptResultsTable,
   testsTable,
+  testVersionsTable,
+  usersTable,
 } from "@/db/schema";
 
 export const runtime = "nodejs";
@@ -27,14 +29,23 @@ export async function GET(
 
     if (!test) throw new ApiError(404, "Test not found");
 
-    // Fetch all finished attempts
-    const attempts = await db
-      .select()
+    // Finished attempts on any version of this test (the route id is the test, not a version).
+    const testAttempts = await db
+      .select({
+        id: attemptsTable.id,
+        userId: attemptsTable.userId,
+        studentName: usersTable.name,
+        submittedAt: attemptsTable.submittedAt,
+      })
       .from(attemptsTable)
-      .where(inArray(attemptsTable.status, ["submitted", "timed_out"]));
-
-    // Filter for this test version
-    const testAttempts = attempts.filter((a) => a.testVersionId === id);
+      .innerJoin(testVersionsTable, eq(testVersionsTable.id, attemptsTable.testVersionId))
+      .innerJoin(usersTable, eq(usersTable.id, attemptsTable.userId))
+      .where(
+        and(
+          eq(testVersionsTable.testId, id),
+          inArray(attemptsTable.status, ["submitted", "timed_out"]),
+        ),
+      );
     const attemptIds = testAttempts.map((a) => a.id);
 
     if (attemptIds.length === 0) {
@@ -70,8 +81,8 @@ export async function GET(
     // Aggregate statistics
     let totalScore = 0;
     const maxPossibleScore = results[0].maxScore || 0;
-    let highScore = -Infinity;
-    let lowScore = Infinity;
+    let highScore = Number.NEGATIVE_INFINITY;
+    let lowScore = Number.POSITIVE_INFINITY;
 
     // Build 10 buckets for distribution
     const bucketCount = 10;
@@ -100,8 +111,9 @@ export async function GET(
         const attempt = testAttempts.find((a) => a.id === r.attemptId);
         return {
           id: r.attemptId,
-          userId: attempt?.userId,
+          studentName: attempt?.studentName ?? "Unknown student",
           score: r.score,
+          maxScore: r.maxScore,
           accuracy: maxPossibleScore > 0 ? Math.round((r.score / maxPossibleScore) * 100) : 0,
           submittedAt: attempt?.submittedAt,
         };

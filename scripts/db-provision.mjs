@@ -22,7 +22,7 @@ try {
     `GRANT CONNECT ON DATABASE "${decodeURIComponent(url.pathname.slice(1)).replaceAll('"', '""')}" TO "${role}"`,
   );
   await sql.unsafe(`GRANT USAGE ON SCHEMA public TO "${role}"`);
-  // The app never deletes business records; it only appends audit rows and expires rate limits.
+  // The app never deletes business records; it appends audit rows, expires rate limits and rewrites draft test assignments.
   const readWriteTables = [
     "users", "sessions", "products", "orders", "payment_events", "entitlements",
     "exams", "exam_cycles", "assets", "question_imports", "question_import_items",
@@ -38,6 +38,8 @@ try {
   await sql.unsafe(
     `GRANT SELECT, INSERT, UPDATE, DELETE ON auth_rate_limits TO "${role}"`,
   );
+  // The test builder replaces a draft version's assignments; published versions are refused in the API.
+  await sql.unsafe(`GRANT DELETE ON test_assignments TO "${role}"`);
   console.log("Applied runtime grants.");
 } finally {
   await sql.end();

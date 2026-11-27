@@ -93,15 +93,14 @@ export default function TestAssemblyBuilderPage({
       setTest(data.test);
       setSections(data.sections || []);
       setAssignments(data.assignments || []);
-      if (data.sections?.length > 0 && !activeSectionId) {
-        setActiveSectionId(data.sections[0].id);
-      }
+      // Keep the open tab; only pick the first section on the first load.
+      if (data.sections?.length > 0) setActiveSectionId((open) => open || data.sections[0].id);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Error loading test.");
     } finally {
       setLoading(false);
     }
-  }, [testId, activeSectionId]);
+  }, [testId]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect

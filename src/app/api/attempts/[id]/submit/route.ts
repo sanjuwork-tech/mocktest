@@ -53,6 +53,12 @@ export async function POST(
     // 3. Atomic submission
     const serverNow = new Date();
 
+    // What this request actually recorded; another request may have finalized the attempt first.
+    let outcome: { status: string; replay: boolean; submittedAt: Date } = {
+      status: "submitted",
+      replay: false,
+      submittedAt: serverNow,
+    };
     await db.transaction(async (tx) => {
       // Lock the attempt row
       const [locked] = await tx
@@ -68,11 +74,17 @@ export async function POST(
 
       if (!locked) {
         // Another process already finalized this attempt
+        const [done] = await tx
+          .select({ status: attemptsTable.status, submittedAt: attemptsTable.submittedAt })
+          .from(attemptsTable)
+          .where(eq(attemptsTable.id, attemptId));
+        outcome = { status: done?.status ?? "submitted", replay: true, submittedAt: done?.submittedAt ?? serverNow };
         return;
       }
 
       // A submit that arrives after the deadline is recorded as a timeout at the deadline.
       const late = serverNow > locked.deadline;
+      outcome = { status: late ? "timed_out" : "submitted", replay: false, submittedAt: late ? locked.deadline : serverNow };
       await tx
         .update(attemptsTable)
         .set({
@@ -99,9 +111,9 @@ export async function POST(
 
     return json({
       ok: true,
-      replay: false,
-      status: "submitted",
-      submittedAt: serverNow.toISOString(),
+      replay: outcome.replay,
+      status: outcome.status,
+      submittedAt: outcome.submittedAt.toISOString(),
       message: "Test submitted successfully. Results are ready.",
     });
   } catch (e) {

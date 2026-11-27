@@ -187,7 +187,7 @@ export async function grantPaidEntitlement(
       userId,
       productId,
       orderId,
-      source: "purchase",
+      source: "payment",
       startsAt: now,
       expiresAt,
     })

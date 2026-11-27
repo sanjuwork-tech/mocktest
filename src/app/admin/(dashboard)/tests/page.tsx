@@ -138,6 +138,12 @@ export default function AdminTestsPage() {
                   Edit sections
                 </Link>
                 <Link
+                  href={`/admin/tests/${t.id}/analytics`}
+                  className="button-secondary text-xs"
+                >
+                  Analytics
+                </Link>
+                <Link
                   href={`/admin/tests/${t.id}/preview`}
                   className="button-primary text-xs flex items-center gap-1"
                 >
