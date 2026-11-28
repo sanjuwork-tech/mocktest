@@ -4,7 +4,7 @@ import { Flag, RefreshCw } from "lucide-react";
 import { ScientificRenderer } from "@/components/ui/scientific-renderer";
 import { OUTCOME_LABEL } from "@/lib/analysis";
 import type { ResultData, TabProps } from "../result-view";
-import { OutcomeIcon } from "./charts";
+import { PenMark } from "./pen";
 import { fmt, signed } from "./format";
 
 type Q = TabProps["a"]["questions"][number];
@@ -56,9 +56,10 @@ export function QuestionReview({ a, data, focus, label }: TabProps & { data: Res
             <li key={q.index} id={`rq-${q.index}`}>
               <details open={q.index === focus}>
                 <summary>
+                  <PenMark outcome={q.outcome} size={26} />
                   <strong>{label(q.index)}</strong>
                   <span className={`rx-outcome rx-outcome-${q.outcome}`}>
-                    <OutcomeIcon outcome={q.outcome} /> {OUTCOME_LABEL[q.outcome]} {q.answered && signed(q.points)}
+                    {OUTCOME_LABEL[q.outcome]} {q.answered && signed(q.points)}
                   </span>
                   <span className="rx-sub">
                     {a.time.recorded ? fmt(q.timeMs) : "time not recorded"}

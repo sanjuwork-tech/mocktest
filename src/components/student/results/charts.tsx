@@ -3,15 +3,8 @@
 // one-line takeaway and either a role="img" summary or a real table, and outcome colour always travels
 // with a shape (solid / hatched / hollow) and a label.
 import type { ReactNode } from "react";
-import { Check, Minus, X } from "lucide-react";
-import type { Outcome } from "@/lib/analysis";
 import { clamp, signed, vars } from "./format";
 import "./results.css";
-
-export function OutcomeIcon({ outcome }: { outcome: Outcome }) {
-  const Icon = outcome === "correct" ? Check : outcome === "wrong" ? X : Minus;
-  return <Icon size={15} strokeWidth={2.5} aria-hidden="true" className={`rx-icon rx-icon-${outcome}`} />;
-}
 
 /** Swatches mirror the marks: `cls` is the same class the mark uses. */
 export function Legend({ items }: { items: { cls: string; label: string }[] }) {

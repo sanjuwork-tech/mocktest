@@ -4,7 +4,8 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowRight, TrendingUp } from "lucide-react";
 import type { Block } from "@/components/ui/scientific-renderer";
 import { EXAMS, SUBJECT_NAMES, isExamSlug, isSubjectId, plannedTestsFor } from "@/lib/exams/catalog";
-import type { AttemptAnalysis, InsightTab } from "@/lib/analysis";
+import { OUTCOME_LABEL, type AttemptAnalysis, type InsightTab } from "@/lib/analysis";
+import { PenCircle, PenMark } from "./results/pen";
 import { api, type Catalog } from "./api";
 import { StudentShell } from "./shell";
 import { Figure, HeatTable, Waterfall } from "./results/charts";
@@ -95,16 +96,28 @@ function Result({ attemptId }: { attemptId: string }) {
   return (
     <div className="rx">
       <header className="rx-head">
-        <p className="rx-meta">
-          {data.test.title} · {data.attempt.status === "timed_out" ? "submitted when time ran out" : "submitted"}
-          {data.attempt.submittedAt && ` on ${new Date(data.attempt.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`}
-        </p>
-        <h1>
-          {data.result.score} <em>/ {data.result.maxScore}</em>
-        </h1>
-        <Link href="/student/analysis" className="student-secondary">
-          <TrendingUp size={16} aria-hidden="true" /> Progress across tests
-        </Link>
+        <div className="rx-head-score">
+          <p className="rx-meta">
+            {data.test.title} · {data.attempt.status === "timed_out" ? "submitted when time ran out" : "submitted"}
+            {data.attempt.submittedAt && ` on ${new Date(data.attempt.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}`}
+          </p>
+          <h1>
+            <span className="rx-circled">
+              {data.result.score}
+              <PenCircle />
+            </span>{" "}
+            <em>/ {data.result.maxScore}</em>
+          </h1>
+          <p className="rx-verdict">
+            <span>{a.score.correct} right</span>
+            <span>{a.score.wrong} wrong</span>
+            <span>{a.score.blank + a.score.notReached} left blank</span>
+          </p>
+          <Link href="/student/analysis" className="student-text-button">
+            <TrendingUp size={16} aria-hidden="true" /> Progress across tests
+          </Link>
+        </div>
+        <AnswerSheet a={a} multi={multi} label={label} jump={jump} />
       </header>
 
       <div className="rx-tabs" role="tablist" aria-label="Result analysis">
@@ -135,6 +148,47 @@ function Result({ attemptId }: { attemptId: string }) {
         {tab === "questions" && <QuestionReview data={data} focus={focus} {...props} />}
       </div>
     </div>
+  );
+}
+
+/** The whole paper as a marked answer sheet: one pen mark per question, each opening that question. */
+function AnswerSheet({ a, multi, label, jump }: TabProps & { multi: boolean }) {
+  const groups = multi
+    ? [...new Set(a.questions.map((q) => q.sectionName))].map((name) => a.questions.filter((q) => q.sectionName === name))
+    : [a.questions];
+  return (
+    <section className="rx-sheet" aria-labelledby="rx-sheet-title">
+      <h2 id="rx-sheet-title">Your paper, marked</h2>
+      {groups.map((qs) => (
+        <div key={qs[0]?.sectionName ?? "all"} className="rx-sheet-group">
+          {multi && <h3>{qs[0]?.sectionName}</h3>}
+          <ol>
+            {qs.map((q) => (
+              <li key={q.index}>
+                <button type="button" onClick={() => jump(q.index)} aria-label={`${label(q.index)}: ${OUTCOME_LABEL[q.outcome]}. Open it.`}>
+                  <span className="rx-sheet-n">{q.number}</span>
+                  <PenMark outcome={q.outcome} />
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+      <ul className="rx-sheet-key" aria-hidden="true">
+        <li>
+          <PenMark outcome="correct" size={18} /> Right
+        </li>
+        <li>
+          <PenMark outcome="wrong" size={18} /> Wrong
+        </li>
+        <li>
+          <PenMark outcome="blank" size={18} /> Left blank
+        </li>
+        <li>
+          <PenMark outcome="not-reached" size={18} /> Never opened
+        </li>
+      </ul>
+    </section>
   );
 }
 
