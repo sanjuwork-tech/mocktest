@@ -59,7 +59,7 @@
 }
 .desktop-nav .sh-menu-panel a strong {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .desktop-nav .sh-menu-panel a span {
   font-size: 13px;
@@ -90,7 +90,7 @@
   border-radius: 999px;
   background: var(--navy);
   color: white;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 .desktop-nav a.sh-cta:hover,
@@ -119,7 +119,7 @@
 }
 .mobile-nav .sh-mobile a[aria-current] {
   color: var(--blue-ink);
-  font-weight: 700;
+  font-weight: 600;
 }
 .mobile-nav .sh-mobile a.sh-mobile-cta {
   justify-content: center;
@@ -131,10 +131,10 @@
   margin-top: 12px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--ink-3);
 }
 .sh-mobile-group {

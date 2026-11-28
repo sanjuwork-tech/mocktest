@@ -105,10 +105,10 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 16px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
   }
   .eyebrow::before {
     content: "";
@@ -127,7 +127,7 @@
     border-radius: 99px;
     padding: 12px 22px;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
     transition:
       background 0.18s ease,
@@ -154,7 +154,7 @@
     gap: 6px;
     color: var(--blue);
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -304,7 +304,7 @@
   }
   .pathway-row h2 {
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .pathway-row p {
     margin-top: 5px;
@@ -393,7 +393,7 @@
     color: var(--exam-color);
     background: var(--exam-wash);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     padding: 7px 10px;
     border-radius: 7px;
   }
@@ -402,7 +402,7 @@
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     margin-top: auto;
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -545,7 +545,7 @@
   }
   .notice-card h3 {
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .notice-card > p:not(.eyebrow) {
     font-size: 14px;
@@ -614,7 +614,7 @@
   }
   .exam-guide-header h2 {
     font-size: clamp(1.6rem, 3vw, 2.3rem);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.04em;
   }
   .exam-guide-header p:not(.eyebrow) {
@@ -707,7 +707,7 @@
   }
   .exam-cta-band h2 {
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 600;
     margin: 10px 0 6px;
   }
   .exam-cta-band p {
@@ -718,7 +718,7 @@
   .badge-lime {
     display: inline-block;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.3px;
     padding: 3px 10px;
     border-radius: 999px;
@@ -734,14 +734,14 @@
     border-radius: 12px;
     background: white;
     color: var(--navy);
-    font-weight: 700;
+    font-weight: 600;
   }
   .related-guides {
     display: grid;
     gap: 16px;
   }
   .related-guides a {
-    font-weight: 700;
+    font-weight: 600;
     color: var(--blue);
   }
   .related-guides p {
@@ -765,7 +765,7 @@
   }
   .exam-guide h3 {
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 12px;
   }
   .opportunity-box {
@@ -828,7 +828,7 @@
     font-size: 11px;
     padding: 6px 10px;
     border-radius: 7px;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 16px;
   }
   .application-panel .button-primary {
@@ -878,7 +878,7 @@
   }
   .reading-copy h2 {
     font-size: 26px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .reading-copy p {
     font-size: 16px;
@@ -899,7 +899,7 @@
   .footer-grid h2 {
     color: var(--lime);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 20px;
   }
   .footer-grid > div:not(:first-child) a {
@@ -1199,7 +1199,7 @@
 }
 .mock-card h3 {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   margin-top: 24px;
   letter-spacing: -0.03em;
@@ -1228,7 +1228,7 @@
 }
 .mock-inclusions-title {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   margin-top: 22px;
 }
 .mock-inclusions {
@@ -1337,7 +1337,7 @@
 .home-mock-card h3 {
   margin-top: 22px;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.03em;
 }
@@ -1596,7 +1596,7 @@
 }
 .exam-hub-card h2 {
   font-size: 28px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.03em;
 }
 .exam-hub-card p:not(.eyebrow) {
@@ -1629,7 +1629,7 @@
 }
 .glance-table tbody th a {
   color: var(--blue);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .colleges-showcase .section-copy {
@@ -1681,7 +1681,7 @@
 .college-exam,
 .college-rank {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -1695,7 +1695,7 @@
 }
 .college-card h3 {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 .college-meta {
@@ -1717,7 +1717,7 @@
   line-height: 1.6;
 }
 .college-card dt {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
 }
 .college-card dd {
@@ -1746,7 +1746,7 @@
   gap: 5px;
 }
 .blog-badge {
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--mist);
@@ -1780,9 +1780,9 @@
 }
 .blog-summary h2 {
   font-size: 15px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.02em;
   margin-bottom: 8px;
 }
 .blog-summary p {
@@ -1814,7 +1814,7 @@
 }
 .blog-body h2 {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
   color: var(--navy);
   margin-bottom: 12px;
@@ -1858,7 +1858,7 @@
 }
 .blog-related h2 {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 .blog-related ul {
@@ -1886,7 +1886,7 @@
 }
 .blog-card h2 {
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.3;
 }
 .blog-card h2 a:hover {
@@ -1946,7 +1946,7 @@
 }
 .syllabus-subject h2 {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 10px;
 }
 .syllabus-subject h2 small {
@@ -1967,8 +1967,8 @@
 }
 .syllabus-groups h3 {
   font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-weight: 600;
+  text-transform: none;
   letter-spacing: 0.04em;
   color: var(--exam-color, var(--blue));
   margin-bottom: 8px;
@@ -2044,7 +2044,7 @@
   margin-bottom: 16px;
 }
 .calc-subjects legend {
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 .calc-subjects label {
@@ -2084,7 +2084,7 @@
   opacity: 0.6;
 }
 .calc-section legend {
-  font-weight: 700;
+  font-weight: 600;
   padding: 0 4px;
 }
 .calc-section legend small {
@@ -2108,7 +2108,7 @@
 .calc-section output {
   min-width: 90px;
   text-align: right;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 18px;
   padding-bottom: 10px;
 }
@@ -2150,7 +2150,7 @@
   font-size: 14px;
 }
 .calc-result dd {
-  font-weight: 700;
+  font-weight: 600;
 }
 .calc-note {
   font-size: 13px;
@@ -2293,7 +2293,7 @@
 .cmp-table thead .cmp-us {
   background: var(--navy);
   color: white;
-  font-weight: 700;
+  font-weight: 600;
 }
 .cmp-yes,
 .cmp-no,
@@ -2447,7 +2447,7 @@
   transition: background 0.25s, border-color 0.25s;
 }
 .scene-question li span {
-  font-weight: 700;
+  font-weight: 600;
   color: #53617c;
 }
 .scene-question li.picked {
@@ -2539,7 +2539,7 @@
   justify-content: space-between;
 }
 .scene-dialog dd {
-  font-weight: 700;
+  font-weight: 600;
 }
 .scene-results {
   display: grid;
@@ -2557,11 +2557,11 @@
   font-size: 13px;
 }
 .res-card > span {
-  font-weight: 700;
+  font-weight: 600;
   color: #53617c;
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  text-transform: none;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 .res-score strong {
   font-family: var(--font-newsreader), serif;
@@ -2594,7 +2594,7 @@
 }
 .res-ring text {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   fill: var(--navy);
 }
 .res-topic {
@@ -2645,7 +2645,7 @@
 }
 .res-board .up {
   color: #2f7d32;
-  font-weight: 700;
+  font-weight: 600;
   text-align: right;
 }
 .res-next {
@@ -2653,7 +2653,7 @@
   padding: 8px 10px;
   border-radius: 8px;
   background: var(--lime);
-  font-weight: 700;
+  font-weight: 600;
 }
 @media (max-width: 760px) {
   .scene-body {
@@ -2784,7 +2784,7 @@
 }
 .res-sections small {
   text-align: right;
-  font-weight: 700;
+  font-weight: 600;
 }
 .mini-time {
   position: relative;
@@ -2881,7 +2881,7 @@ body:has(.admin-shell) :is(.announcement, .site-header, .site-footer) {
   align-items: center;
   gap: 10px;
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 .admin-bar-brand img {
@@ -2892,8 +2892,8 @@ body:has(.admin-shell) :is(.announcement, .site-header, .site-footer) {
 }
 .admin-bar-brand span {
   font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--lime);
 }
 .admin-bar nav {
@@ -2947,7 +2947,7 @@ body:has(.admin-shell) :is(.announcement, .site-header, .site-footer) {
 }
 .guest-banner a {
   color: var(--navy);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
 }
 
@@ -2973,7 +2973,7 @@ body:has(.admin-shell) :is(.announcement, .site-header, .site-footer) {
   background: #fff;
   color: var(--navy);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
 }
 .fd-tabs button span {
@@ -3044,8 +3044,8 @@ body:has(.admin-shell) :is(.announcement, .site-header, .site-footer) {
 .fd-code {
   margin: 14px 0 2px;
   font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: #5b6885;
 }
 .fd-card h3 {

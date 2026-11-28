@@ -135,7 +135,7 @@
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .elig-checker .is-eligible .elig-result-head span {
   color: var(--ok);

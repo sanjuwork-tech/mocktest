@@ -5,8 +5,8 @@ import { NotesTeaser } from "@/components/notes-teaser";
 import { ComparePlatforms } from "@/components/compare-platforms";
 import { HomeFaq } from "@/components/home-faq";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Compass, MoveUpRight } from "lucide-react";
-import { PathwayDepth } from "@/components/motion/pathway-depth";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { HomeExamPreview } from "@/components/home-exam-preview";
 import { exams } from "@/data/exams";
 import { freeTestHref, paymentsEnabled, products } from "@/data/catalog";
 import "./home.css";
@@ -22,27 +22,19 @@ export const metadata = {
   title: { absolute: "OurMocks: Exams After Class 12 Beyond JEE & NEET" },
 };
 
-const PATHWAYS = [
-  { name: "University life", copy: "Explore courses through CUET UG", href: "cuet-ug", tone: "blue" },
-  { name: "A curious mind", copy: "Discover science through IAT & NEST", href: "iiser-iat", tone: "lime" },
-  { name: "An engineering future", copy: "Explore Karnataka colleges with COMEDK", href: "comedk", tone: "coral" },
-];
-
 export default function HomePage() {
   return (
     <main id="main-content" tabIndex={-1}>
       <section className="home-hero page-shell">
         <div>
-          <p className="eyebrow">For your next chapter</p>
+          <p className="eyebrow">Mock tests for Class 12 students</p>
           <h1>
-            Your dream deserves
-            <br />
-            <em>more than one path.</em>
+            Full-length mock tests for the exams <em>beyond JEE and NEET.</em>
           </h1>
           <p className="hero-copy">
-            OurMocks has full-length mock tests and plain-English guides for CUET UG, IISER IAT, NISER NEST and COMEDK
-            UGET: four strong exams beyond JEE and NEET. Every test ends with a question-by-question look at where your
-            time and marks went.
+            Practise CUET UG, IISER IAT, NISER NEST and COMEDK UGET on the official pattern and marking, with plain-English
+            guides. Every test ends with a question-by-question look at where your time and marks went. Test 1 is free
+            for every exam.
           </p>
           <div className="hero-actions">
             <Link href="/free-diagnostic" className="button-primary">
@@ -52,42 +44,8 @@ export default function HomePage() {
               Exams after Class 12 <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
-          <p className="home-status">
-            <strong>Test 1 is free for every exam we cover.</strong> CUET UG is live now; IAT, NEST and COMEDK open as
-            each paper is released.
-          </p>
         </div>
-        <div className="pathway-board" aria-label="Explore university, science and engineering pathways">
-          <PathwayDepth />
-          <div className="board-heading">
-            <span className="eyebrow">Your future has options</span>
-            <Compass size={25} aria-hidden="true" />
-          </div>
-          <p className="board-title">
-            Find the path
-            <br />
-            that feels like <em>you.</em>
-          </p>
-          <div className="pathway-list">
-            {PATHWAYS.map((item) => (
-              <Link key={item.href} href={`/exams/${item.href}`} className={`pathway-row pathway-${item.tone}`}>
-                <span>
-                  <strong className="home-pathway-name">{item.name}</strong>
-                  <span className="home-pathway-copy">{item.copy}</span>
-                </span>
-                <MoveUpRight size={20} aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
-          <div className="board-footer">
-            <span className="step-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>Discover. Understand. Decide.</span>
-          </div>
-        </div>
+        <HomeExamPreview />
       </section>
 
       <section className="page-shell section-space home-exams" aria-labelledby="home-exams-title">

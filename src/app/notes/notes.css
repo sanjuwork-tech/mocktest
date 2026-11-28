@@ -38,7 +38,7 @@
   border-radius: 999px;
   background: white;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
 }
 .nt-tabs a[aria-current="page"] {
@@ -94,14 +94,14 @@
   border-radius: 8px;
   background: var(--mist);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--blue-ink);
 }
 .nt-card h3 {
   margin-top: 12px;
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
 }
 .nt-card-link::after {
@@ -142,7 +142,7 @@
   background: var(--warn-bg);
   font-family: var(--font-bricolage), sans-serif;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--warn-ink);
 }
 .nt-card-cta {
@@ -150,7 +150,7 @@
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 4px;

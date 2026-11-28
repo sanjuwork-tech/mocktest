@@ -21,7 +21,7 @@
 .jeep-card h2,
 .jeep-section h2 {
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 14px;
 }
 .jeep-section {
@@ -30,7 +30,7 @@
 }
 .jeep-section h3 {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 20px 0 8px;
 }
 .jeep-section p,
@@ -130,7 +130,7 @@ ol.jeep-list {
 }
 .jeep-big strong {
   font-size: 44px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--navy);
 }
 .jeep-big span {
@@ -176,7 +176,7 @@ ol.jeep-list {
   min-height: 44px;
   cursor: pointer;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .jeep-band summary::before {
   content: "";
@@ -208,7 +208,7 @@ ol.jeep-list {
   overflow-wrap: anywhere;
 }
 .jeep-inst {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy) !important;
 }
 .jeep-tag {
@@ -242,7 +242,7 @@ ol.jeep-list {
 }
 .jeep-signup h3 {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .jeep-signup .button-secondary {
   justify-self: start;

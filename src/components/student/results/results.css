@@ -134,7 +134,7 @@
   margin: 0;
   font-family: var(--font-bricolage), sans-serif;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
   color: var(--navy);
 }
@@ -407,7 +407,7 @@ th .rx-sub {
 }
 .rx-wf-total span,
 .rx-wf-total strong {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Stacked rows */
@@ -735,7 +735,7 @@ th .rx-sub {
   border-radius: 50%;
   background: var(--lime);
   color: var(--navy);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
 }
 .rx-plan li.rx-keep::before {

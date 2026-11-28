@@ -203,7 +203,7 @@
 }
 .neetp-table th {
   background: var(--mist);
-  font-weight: 700;
+  font-weight: 600;
 }
 .neetp-table td.num,
 .neetp-table th.num {
@@ -242,7 +242,7 @@
   padding: 2px 10px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   margin-right: 8px;
   vertical-align: middle;
 }
@@ -279,7 +279,7 @@
 }
 .neetp-faq h3 {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .neetp-faq p {
   margin-top: 6px;

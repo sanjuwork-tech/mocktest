@@ -16,7 +16,7 @@
   background: var(--mist);
   color: var(--navy);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Index cards: the title link covers the card; one meta line with the updated date. */
@@ -68,7 +68,7 @@
   margin-top: 4px;
   color: var(--blue);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
 }

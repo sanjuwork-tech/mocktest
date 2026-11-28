@@ -1,7 +1,7 @@
 /* Shared by /privacy, /terms and the grievance section of /about. */
 .legal-copy h3 {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   margin-top: 24px;
   color: var(--navy);
 }
@@ -61,7 +61,7 @@
   background: #fff;
 }
 .legal-list dt {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--navy);
   overflow-wrap: anywhere;
 }

@@ -24,9 +24,9 @@
 .ac12-answer h2 {
   font-family: inherit;
   font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--ink-3);
 }
 .ac12-answer p {
@@ -59,10 +59,10 @@
   border-bottom: 1px solid var(--line);
 }
 .ac12-table thead th {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
   color: var(--ink-3);
 }
 .ac12-table td .text-link {
@@ -87,7 +87,7 @@
 }
 .ac12-exam h3 {
   font-size: 21px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
 }
 .ac12-exam p {
@@ -105,7 +105,7 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ac12-steps {
   display: grid;
@@ -131,7 +131,7 @@
   border-radius: 999px;
   background: var(--navy);
   color: white;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }

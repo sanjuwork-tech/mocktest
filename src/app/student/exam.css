@@ -88,9 +88,9 @@ button.student-subject-card {
   padding: 22px;
 }
 button.student-subject-card small {
-  font-size: 12px;
+  font-size: 13px;
   color: #53617c;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.5px;
 }
 button.student-subject-card strong {
@@ -130,7 +130,7 @@ button.student-subject-card strong {
   background: #f7f9fc;
 }
 .test-number {
-  font-weight: 700;
+  font-weight: 600;
   min-width: 70px;
 }
 .test-badges {
@@ -151,7 +151,7 @@ button.student-subject-card strong {
   align-items: center;
   gap: 4px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -195,7 +195,7 @@ button.student-subject-card strong {
 }
 .intro-choice legend {
   padding: 0 6px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .intro-choice label {
   display: flex;
@@ -341,7 +341,7 @@ button.student-subject-card strong {
 }
 .submit-summary td {
   text-align: right;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 @media (max-width: 760px) {
@@ -526,7 +526,7 @@ button.student-subject-card strong {
   background: #fbefee;
 }
 .review-options small {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
 }
 @media (max-width: 560px) {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Bell, CheckCircle2, Loader2, Send } from "lucide-react";
+import { Bell, CheckCircle2, Loader2, Lock, Send } from "lucide-react";
 import "./waitlist-privacy.css";
 
 interface WaitlistFormProps {
@@ -77,7 +77,7 @@ export function WaitlistForm({
     <section
       id="waitlist"
       style={{
-        background: "linear-gradient(135deg, #071A4D 0%, #0D2B7A 100%)",
+        background: "#071A4D",
         borderRadius: "20px",
         padding: "36px 32px",
         color: "#ffffff",
@@ -95,16 +95,14 @@ export function WaitlistForm({
             color: "#B8FF34",
             padding: "4px 14px",
             borderRadius: "999px",
-            fontSize: "12px",
-            fontWeight: 700,
-            textTransform: "uppercase",
-            letterSpacing: "0.5px",
+            fontSize: "13px",
+            fontWeight: 600,
             marginBottom: "14px",
           }}
         >
-          <Bell size={14} /> Priority Access Notification
+          <Bell size={14} /> Priority access notification
         </div>
-        <h2 style={{ fontSize: "clamp(22px, 3vw, 28px)", fontWeight: 800, margin: "0 0 10px 0", color: "#ffffff" }}>
+        <h2 style={{ fontSize: "clamp(22px, 3vw, 28px)", fontWeight: 600, margin: "0 0 10px 0", color: "#ffffff" }}>
           {headline}
         </h2>
         <p style={{ fontSize: "14px", color: "rgba(255, 255, 255, 0.82)", lineHeight: 1.6, margin: "0 0 24px 0" }}>
@@ -219,7 +217,7 @@ export function WaitlistForm({
                 background: "#B8FF34",
                 color: "#071A4D",
                 border: "none",
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: "15px",
                 padding: "13px 24px",
                 borderRadius: "10px",
@@ -242,8 +240,8 @@ export function WaitlistForm({
                 </>
               )}
             </button>
-            <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.6)" }}>
-              🔒 Zero spam. We only notify you when your chosen series goes live.
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "13px", color: "rgba(255,255,255,0.7)" }}>
+              <Lock size={14} aria-hidden="true" /> Zero spam. We only notify you when your chosen series goes live.
             </span>
           </form>
         )}
