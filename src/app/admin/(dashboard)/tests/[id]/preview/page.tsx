@@ -1,6 +1,6 @@
 "use client";
 
-import { attemptableMarks } from "@/lib/attempt-marks";
+import { attemptableMarks, bestSectionsOf } from "@/lib/attempt-marks";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
 
@@ -58,6 +58,7 @@ interface TestPreviewData {
 }
 
 interface TestVersionData {
+  rules?: unknown;
   version?: number;
   publishedAt?: string | null;
 }
@@ -126,7 +127,7 @@ interface TestVersionData {
   if (unapproved.length > 0) {
     validationErrors.push(`${unapproved.length} assigned question(s) are not approved.`);
   }
-  const totalAssignedMarks = attemptableMarks(sections, assignments);
+  const totalAssignedMarks = attemptableMarks(sections, assignments, bestSectionsOf(version?.rules));
   if (test && totalAssignedMarks !== test.totalMarks) {
     validationErrors.push(`Total marks mismatch: Assigned ${totalAssignedMarks} / Required ${test.totalMarks}.`);
   }

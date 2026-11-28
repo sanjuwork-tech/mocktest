@@ -5,7 +5,6 @@ import { blogPosts } from "@/data/blog";
 import { NOTES_PRICE, NOTES_EXAM_NAMES, notes } from "@/data/notes";
 import { EXAM_SLUGS } from "@/lib/exams/catalog";
 
-export const runtime = "edge";
 
 // A plain-text map of the site for AI assistants: key facts first, each with its official source.
 export function GET() {

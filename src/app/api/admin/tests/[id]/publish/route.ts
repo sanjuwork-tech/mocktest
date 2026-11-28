@@ -1,4 +1,4 @@
-import { attemptableMarks } from "@/lib/attempt-marks";
+import { attemptableMarks, bestSectionsOf } from "@/lib/attempt-marks";
 import { desc, eq, and, sql } from "drizzle-orm";
 import { requireAdmin } from "@/server/auth";
 import { apiError, ApiError, json, requireOrigin } from "@/server/http";
@@ -126,7 +126,7 @@ export async function POST(
     }
 
     // 5d. Total marks check
-    const totalAssignedMarks = attemptableMarks(sections, assignments);
+    const totalAssignedMarks = attemptableMarks(sections, assignments, bestSectionsOf(latestVersion.rules));
     if (totalAssignedMarks !== test.totalMarks) {
       errors.push(
         `Total marks mismatch: Assigned questions sum to ${totalAssignedMarks} marks, but test definition requires ${test.totalMarks} marks.`

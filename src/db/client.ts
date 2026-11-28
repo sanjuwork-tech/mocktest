@@ -12,7 +12,7 @@ function client() {
     ? Number(process.env.DATABASE_POOL_SIZE)
     : undefined;
   const max =
-    configuredMax ?? (process.env.NODE_ENV === "production" ? 20 : 3);
+    configuredMax ?? (process.env.NODE_ENV === "production" ? 5 : 3); // per serverless instance, behind the Neon pooler
   if (!Number.isInteger(max) || max < 1 || max > 50)
     throw new Error("Invalid database pool size");
   return (

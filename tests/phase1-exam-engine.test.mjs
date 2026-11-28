@@ -297,3 +297,13 @@ describe("Publishing marks with NTA optional sections", async () => {
     assert.equal(attemptableMarks(sections, sections.flatMap((s) => assign(s.id, 15))), 300);
   });
 });
+
+describe("Publishing marks with a best-sections rule (NEST)", async () => {
+  const { attemptableMarks, bestSectionsOf } = await import("../src/lib/attempt-marks.ts");
+  it("counts the best 3 of 4 sections: 180, not 240", () => {
+    const sections = ["b", "c", "m", "p"].map((id) => ({ id, rules: {} }));
+    const assignments = sections.flatMap((s) => Array.from({ length: 20 }, () => ({ sectionId: s.id, marks: 3 })));
+    assert.equal(attemptableMarks(sections, assignments, bestSectionsOf({ scoringPolicy: { bestSections: 3 } })), 180);
+    assert.equal(attemptableMarks(sections, assignments, bestSectionsOf({})), 240);
+  });
+});

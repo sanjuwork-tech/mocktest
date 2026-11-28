@@ -71,9 +71,11 @@ export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?
       payload.email = trimmed.toLowerCase();
       payload.consentBasis = consent;
     }
-    // Recording inputs never blocks the estimate; the helper does not throw.
-    const result = await submitToolInputs(payload, { keepalive: true });
-    setSaved(result.ok && payload.email ? "Saved for NEET updates. You can ask us to delete it at any time." : "");
+    // Recording inputs never blocks the estimate: show the result now and confirm the save when it lands.
+    setSaved("");
+    void submitToolInputs(payload, { keepalive: true }).then((result) => {
+      if (result.ok && payload.email) setSaved("Saved for NEET updates. You can ask us to delete it at any time.");
+    });
     setBusy(false);
     router.push(`${action}?${query.toString()}#result`, { scroll: false });
     document.getElementById("result")?.focus();

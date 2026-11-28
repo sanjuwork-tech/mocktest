@@ -131,6 +131,8 @@ function Player({ attemptId }: { attemptId: string }) {
           `/api/attempts/${attemptId}/answers`,
           {
             method: "PATCH",
+            // keepalive lets a save started on hide or unload finish after the tab closes (body stays far below 64 KB).
+            keepalive: true,
             json: {
               answers: [...batch].map(([assignmentId, a]) => ({
                 assignmentId,

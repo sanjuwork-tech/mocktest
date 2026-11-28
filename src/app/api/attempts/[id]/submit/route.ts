@@ -114,7 +114,7 @@ export async function POST(
       replay: outcome.replay,
       status: outcome.status,
       submittedAt: outcome.submittedAt.toISOString(),
-      message: "Test submitted successfully. Results are ready.",
+      message: outcome.status === "timed_out" ? "Time was up, so the test was submitted at the deadline. Results are ready." : "Test submitted successfully. Results are ready.",
     });
   } catch (e) {
     return apiError(e);
