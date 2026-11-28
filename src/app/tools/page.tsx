@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { liveStatus } from "@/lib/exams/catalog";
 import { ArrowRight } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import { JsonLd } from "@/components/json-ld";
@@ -135,8 +136,7 @@ export default function ToolsPage() {
           <div>
             <h2>See where you stand on a real paper.</h2>
             <p>
-              Test 1 is free for every exam we cover. CUET UG is live now; IAT, NEST and COMEDK open as each paper is
-              released.
+              Test 1 is free for every exam we cover. {liveStatus()}
             </p>
           </div>
           <Link href="/free-diagnostic" className="button-light">

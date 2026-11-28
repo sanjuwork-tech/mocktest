@@ -61,3 +61,11 @@ describe("test-series catalog", () => {
     assert.equal(freeTestHref(bySlug("bundle-all-access")), "/free-diagnostic");
   });
 });
+
+it("the live-exam status line follows LIVE_EXAMS, so it stays true as papers open", async () => {
+  const { LIVE_EXAMS, EXAM_SLUGS, liveStatus } = await import("../src/lib/exams/catalog.ts");
+  const line = liveStatus();
+  for (const slug of LIVE_EXAMS) assert.ok(EXAM_SLUGS.includes(slug));
+  assert.match(line, LIVE_EXAMS.length === EXAM_SLUGS.length ? /^All four exams are live now\.$/ : /live now; .+ as each paper is released\.$/);
+  assert.ok(line.includes("IAT") && line.indexOf("IAT") < line.indexOf("live now"), "IAT is published, so it must be listed as live");
+});

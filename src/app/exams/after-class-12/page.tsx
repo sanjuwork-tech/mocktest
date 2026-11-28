@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { liveStatus } from "@/lib/exams/catalog";
 import { ArrowRight, CalendarDays, CheckCircle2 } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import { JsonLd } from "@/components/json-ld";
@@ -68,7 +69,7 @@ const FAQS = [
   },
   {
     q: "Are the OurMocks practice tests free?",
-    a: "Test 1 is free for every exam we cover. CUET UG Test 1 is live now; IAT, NEST and COMEDK Test 1 open as each paper is released. Each test follows the exam's official pattern and marking and ends with a time-per-question analysis.",
+    a: `Test 1 is free for every exam we cover. ${liveStatus()} Each test follows the exam's official pattern and marking and ends with a time-per-question analysis.`,
   },
 ];
 
@@ -332,8 +333,7 @@ export default function AfterClass12GuidePage() {
           <div>
             <h2>Not sure where you stand? Start with one full paper.</h2>
             <p>
-              Test 1 is free for every exam we cover. CUET UG is live now; IAT, NEST and COMEDK open as each paper is
-              released.
+              Test 1 is free for every exam we cover. {liveStatus()}
             </p>
           </div>
           <Link href="/free-diagnostic" className="button-light">

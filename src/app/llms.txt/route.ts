@@ -3,7 +3,7 @@ import { siteConfig } from "@/data/catalog";
 import { exams } from "@/data/exams";
 import { blogPosts } from "@/data/blog";
 import { NOTES_PRICE, NOTES_EXAM_NAMES, notes } from "@/data/notes";
-import { EXAM_SLUGS } from "@/lib/exams/catalog";
+import { EXAM_SLUGS, liveStatus } from "@/lib/exams/catalog";
 
 
 // A plain-text map of the site for AI assistants: key facts first, each with its official source.
@@ -36,7 +36,7 @@ export function GET() {
     "",
     "- Covers four entrance exams beyond JEE and NEET: CUET UG, IISER IAT, NISER NEST and COMEDK UGET.",
     "- Full-length mock tests on each exam's official pattern and marking.",
-    "- Test 1 is free for every exam covered. CUET UG Test 1 is live now; IAT, NEST and COMEDK Test 1 open as each paper is released.",
+    `- Test 1 is free for every exam covered. ${liveStatus()}`,
     "- Results: score, accuracy, sections, topics and difficulty, time spent on every question against the exam's ideal pace (CUET 72 s, IAT 3 min, NEST 2 min 15 s, COMEDK 1 min), attempt quality (on pace, slow, rushed, skipped), answer-change outcomes and personalised next steps.",
     "- Overall analysis across tests: score trend, mastered topics, topics costing the most marks and test-taking habits.",
     "- Questions are reviewed by subject matter experts, PhD scholars and university professors.",

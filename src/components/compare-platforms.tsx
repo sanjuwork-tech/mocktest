@@ -1,4 +1,5 @@
 import { Check, Minus } from "lucide-react";
+import { liveStatus } from "@/lib/exams/catalog";
 import "./compare-platforms.css";
 
 type Cell = "yes" | "varies" | "no" | string;
@@ -11,7 +12,7 @@ const ROWS: { feature: string; cells: [Cell, Cell, Cell, Cell] }[] = [
   { feature: "CUET UG, IISER IAT, NISER NEST and COMEDK in one place", cells: ["yes", "varies", "varies", "yes"] },
   { feature: "Full-length mocks on each exam's official pattern and marking (including NEST's best-three-sections rule)", cells: ["yes", "varies", "varies", "no"] },
   { feature: "Questions reviewed by subject matter experts, PhD scholars and university professors", cells: ["yes", "varies", "varies", "no"] },
-  { feature: "Free full-length Test 1 for every exam we cover (CUET UG live now; IAT, NEST and COMEDK open as each paper is released)", cells: ["yes", "varies", "varies", "no"] },
+  { feature: `Free full-length Test 1 for every exam we cover (${liveStatus().replace(/\.$/, "")})`, cells: ["yes", "varies", "varies", "no"] },
   { feature: "Time-per-question analysis: rushed, slow and time-sink questions against the ideal pace", cells: ["yes", "varies", "varies", "no"] },
   { feature: "Personalised analysis across all your tests: topic mastery, answer changes and a plan for the next test", cells: ["yes", "varies", "varies", "no"] },
   { feature: "Section and topic analysis with worked solutions", cells: ["yes", "yes", "varies", "no"] },

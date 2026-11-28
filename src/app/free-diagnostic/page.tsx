@@ -1,11 +1,12 @@
 import { pageMetadata } from "@/lib/page-metadata";
+import { liveStatus } from "@/lib/exams/catalog";
 import { databaseConfigured } from "@/db/client";
 import { publishedTests } from "@/server/student-tests";
 import { FreeDiagnosticClient } from "./client";
 
 export const metadata = pageMetadata(
   "Free Test 1: CUET UG, IISER IAT, NEST, COMEDK Mocks",
-  "Test 1 is free for every exam we cover. CUET UG is live; IISER IAT, NEST and COMEDK open as each paper is released.",
+  `Test 1 is free for every exam we cover. ${liveStatus()}`,
   "/free-diagnostic",
   [
     "free full length mock test",

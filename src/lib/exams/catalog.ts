@@ -119,3 +119,17 @@ export function isExamSlug(value: string): value is ExamSlug {
 export function isSubjectId(value: string): value is SubjectId {
   return (SUBJECT_IDS as readonly string[]).includes(value);
 }
+
+/** Exams with published papers. Add an exam here the day its Test 1 goes live: every status line on the site reads from this. */
+export const LIVE_EXAMS: readonly ExamSlug[] = ["cuet-ug", "iiser-iat"];
+
+const STATUS_NAME: Record<ExamSlug, string> = { "cuet-ug": "CUET UG", "iiser-iat": "IAT", "niser-nest": "NEST", comedk: "COMEDK" };
+const andList = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
+/** "CUET UG and IAT are live now; NEST and COMEDK open as each paper is released." */
+export function liveStatus() {
+  const live = EXAM_SLUGS.filter((s) => LIVE_EXAMS.includes(s)).map((s) => STATUS_NAME[s]);
+  const soon = EXAM_SLUGS.filter((s) => !LIVE_EXAMS.includes(s)).map((s) => STATUS_NAME[s]);
+  if (!soon.length) return "All four exams are live now.";
+  return `${andList(live)} ${live.length === 1 ? "is" : "are"} live now; ${andList(soon)} open${soon.length === 1 ? "s" : ""} as each paper is released.`;
+}

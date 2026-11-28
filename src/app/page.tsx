@@ -94,8 +94,7 @@ export default function HomePage() {
             Attempt a full-length mock on an NTA-style test screen with a timer, question palette and mark for review.
             Submit, and your results show the time you spent on every question against the ideal pace, flagging
             rushed, slow and time-sink questions, with topic and section analysis and worked solutions. The video
-            shows CUET UG; IISER IAT uses the same screen and analysis, and NISER NEST and COMEDK UGET follow as
-            their papers open.
+            shows CUET UG; every exam uses the same screen and analysis.
           </p>
         </div>
         <LaunchVideo />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { liveStatus } from "@/lib/exams/catalog";
 import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -49,7 +50,7 @@ export function SiteHeader() {
         Skip to main content
       </a>
       <p className="announcement">
-        Test 1 is free for every exam we cover. CUET UG is live now; IAT, NEST and COMEDK open as each paper is released.
+        Test 1 is free for every exam we cover. {liveStatus()}
       </p>
       <header className="site-header">
         <div className="page-shell header-inner">

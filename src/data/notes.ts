@@ -1,4 +1,4 @@
-import { EXAMS, EXAM_SLUGS, SUBJECT_NAMES, type ExamSlug, type SubjectId } from "../lib/exams/catalog.ts";
+import { EXAMS, EXAM_SLUGS, SUBJECT_NAMES, liveStatus, type ExamSlug, type SubjectId } from "../lib/exams/catalog.ts";
 import { syllabusFor, type SyllabusGroup } from "./syllabus.ts";
 
 /** One price for every subject of every exam. Payments are not live, so nothing can be bought yet. */
@@ -94,7 +94,7 @@ export const NOTES_FAQS = [
   },
   {
     q: "Can I try something free first?",
-    a: "Yes. Test 1 of every exam we cover is free, so you can see where you stand before spending anything. CUET UG Test 1 is live now; IAT, NEST and COMEDK Test 1 open as each paper is released.",
+    a: `Yes. Test 1 of every exam we cover is free, so you can see where you stand before spending anything. ${liveStatus()}`,
   },
   {
     q: "Is OurMocks connected to the exam bodies?",
