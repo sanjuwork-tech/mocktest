@@ -161,7 +161,12 @@ function AnswerSheet({ a, multi, label, jump }: TabProps & { multi: boolean }) {
       <h2 id="rx-sheet-title">Your paper, marked</h2>
       {groups.map((qs) => (
         <div key={qs[0]?.sectionName ?? "all"} className="rx-sheet-group">
-          {multi && <h3>{qs[0]?.sectionName}</h3>}
+          {multi && (
+            <h3>
+              {qs[0]?.sectionName}
+              {a.sections.find((x) => x.name === qs[0]?.sectionName)?.counted === false && <span> · not counted</span>}
+            </h3>
+          )}
           <ol>
             {qs.map((q) => (
               <li key={q.index}>

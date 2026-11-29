@@ -3,8 +3,11 @@
 //
 //   node scripts/import-mock-questions.mjs <path-to-cloned-repo>
 //
-// Output: data/test-papers/cuet-ug/<subject>/test-NN.json, data/test-papers/iiser-iat/test-NN.json,
-// and IAT images copied to data/assets/<assetId>.png (data/ is not committed).
+//   node scripts/import-mock-questions.mjs <repo> --comedk <checkout>   → COMEDK from another checkout
+//                                                                         (e.g. its comedk-foundation branch)
+//
+// Output: data/test-papers/<exam>/[<subject>/]test-NN.json for CUET UG, IAT, NEST and COMEDK, and figures
+// copied to data/assets/<assetId>.png (data/ is not committed).
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -32,7 +35,13 @@ const CUET_FOLDERS = {
   Physics: "physics",
   "Political Science": "political-science",
 };
-const IAT_SECTIONS = { B: "biology", C: "chemistry", M: "mathematics", P: "physics" };
+const SECTIONS = { B: "biology", C: "chemistry", M: "mathematics", P: "physics" };
+// Single multi-section papers: exam slug, source folder, file name for test n, figure folder.
+const SECTIONED_EXAMS = [
+  { exam: "iiser-iat", folder: "IISER", file: (n) => (n === 1 ? "IAT TEST 1.json" : `IAT NEW TEST ${n}.json`), images: "IISER/images" },
+  { exam: "niser-nest", folder: "NISER", file: (n) => `NEST TEST ${n}.json`, images: "NISER/images" },
+  { exam: "comedk", folder: "COMEDK", file: (n) => `COMEDK UGET TEST ${n}.json`, images: "COMEDK/images" },
+];
 
 /** Splits text into text / inline-math (\( … \)) / display-math (\[ … \]) tokens. A bare "$" is plain text. */
 export function tokenize(input) {
@@ -116,6 +125,9 @@ function textBlocks(input) {
   return blocks;
 }
 
+/** A figure the question needs has not been drawn yet: the paper is held back, the rest still convert. */
+class MissingFigure extends Error {}
+
 export function stripOption(option) {
   return String(option ?? "").replace(/^\s*[A-D]\)\s*/, "");
 }
@@ -146,8 +158,8 @@ function convertQuestion(q, subject, sourceFile, ctx) {
 
   const stem = toBlocks(q.question);
   if (q.image_reference) {
-    const file = path.join(ctx.imageDir, q.image_reference);
-    if (!ctx.imageDir || !fs.existsSync(file)) throw new Error(`${externalId}: missing image ${q.image_reference}`);
+    const file = ctx.imageDir && path.join(ctx.imageDir, path.basename(q.image_reference));
+    if (!file || !fs.existsSync(file)) throw new MissingFigure(`${externalId}: ${q.image_reference}`);
     const bytes = fs.readFileSync(file);
     const assetId = assetIdFor(bytes);
     fs.mkdirSync(ASSETS, { recursive: true });
@@ -190,8 +202,8 @@ function writePaper(paper, file, ctx) {
   ctx.papers.push({ file, data: parsed.data });
 }
 
-export function convertAll(repo) {
-  const ctx = { papers: [], failures: [], dollarMaths: [], unbalanced: [], ids: new Set(), images: new Map(), imageDir: path.join(repo, "IISER", "images") };
+export function convertAll(repo, { comedkRepo = repo } = {}) {
+  const ctx = { papers: [], failures: [], dollarMaths: [], unbalanced: [], ids: new Set(), images: new Map(), imageDir: null, held: [] };
   for (const [folder, subject] of Object.entries(CUET_FOLDERS)) {
     const dir = path.join(repo, "CUET", folder);
     for (const name of fs.readdirSync(dir).filter((n) => /TEST \d+\.json$/.test(n))) {
@@ -214,47 +226,64 @@ export function convertAll(repo) {
       );
     }
   }
-  const iatDir = path.join(repo, "IISER");
-  for (let n = 1; n <= 25; n++) {
-    const name = n === 1 ? "IAT TEST 1.json" : `IAT NEW TEST ${n}.json`;
-    const data = JSON.parse(fs.readFileSync(path.join(iatDir, name), "utf8"));
-    if (Number(data.test_number) !== n) throw new Error(`${name}: test_number ${data.test_number}`);
-    writePaper(
-      {
-        schemaVersion: "1.0", bundleType: "test_paper", exam: "iiser-iat", testNumber: n,
-        free: n === 1, language: "en",
-        questions: data.questions.map((q) => {
-          const subject = IAT_SECTIONS[q.section];
-          if (!subject) throw new Error(`${q.id}: unknown section ${q.section}`);
+  for (const spec of SECTIONED_EXAMS) {
+    const root = spec.exam === "comedk" ? comedkRepo : repo;
+    const dir = path.join(root, spec.folder);
+    ctx.imageDir = path.join(root, spec.images);
+    for (let n = 1; n <= plannedTestsFor(spec.exam); n++) {
+      const name = spec.file(n);
+      const data = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+      if (Number(data.test_number) !== n) throw new Error(`${name}: test_number ${data.test_number}`);
+      const missing = [];
+      const questions = data.questions.map((q) => {
+        const subject = SECTIONS[q.section];
+        if (!subject) throw new Error(`${q.id}: unknown section ${q.section}`);
+        try {
           return convertQuestion(q, subject, name, ctx);
-        }),
-      },
-      path.join(OUT, "iiser-iat", `test-${String(n).padStart(2, "0")}.json`),
-      ctx,
-    );
+        } catch (error) {
+          if (!(error instanceof MissingFigure)) throw error;
+          missing.push(error.message);
+          return null;
+        }
+      });
+      if (missing.length) {
+        ctx.held.push(`${name}: ${missing.join(", ")}`);
+        continue;
+      }
+      writePaper(
+        { schemaVersion: "1.0", bundleType: "test_paper", exam: spec.exam, testNumber: n, free: n === 1, language: "en", questions },
+        path.join(OUT, spec.exam, `test-${String(n).padStart(2, "0")}.json`),
+        ctx,
+      );
+    }
   }
+  ctx.imageDir = null;
   return ctx;
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const repo = process.argv[2];
-  if (!repo) throw new Error("Usage: node scripts/import-mock-questions.mjs <repo path>");
+  const args = process.argv.slice(2);
+  const flag = args.indexOf("--comedk");
+  const comedkRepo = flag >= 0 ? args[flag + 1] : undefined;
+  const repo = args.find((a, i) => !a.startsWith("--") && i !== flag + 1);
+  if (!repo || (flag >= 0 && !comedkRepo)) throw new Error("Usage: node scripts/import-mock-questions.mjs <repo path> [--comedk <checkout>]");
   fs.mkdirSync(ASSETS, { recursive: true });
-  const ctx = convertAll(repo);
+  const ctx = convertAll(repo, { comedkRepo });
   if (ctx.failures.length) {
     console.error(`${ctx.failures.length} validation failures; nothing written:`);
     for (const f of ctx.failures.slice(0, 30)) console.error("  " + f);
     process.exit(1);
   }
-  fs.rmSync(path.join(OUT, "cuet-ug"), { recursive: true, force: true });
-  fs.rmSync(path.join(OUT, "iiser-iat"), { recursive: true, force: true });
+  for (const exam of ["cuet-ug", ...SECTIONED_EXAMS.map((e) => e.exam)]) fs.rmSync(path.join(OUT, exam), { recursive: true, force: true });
   for (const { file, data } of ctx.papers) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify(data, null, 2));
   }
-  const cuet = ctx.papers.filter((p) => p.data.exam === "cuet-ug").length;
+  const byExam = Object.groupBy(ctx.papers, (p) => p.data.exam);
   const bytes = [...ctx.images.values()].reduce((a, b) => a + b, 0);
-  console.log(`Wrote ${cuet} CUET + ${ctx.papers.length - cuet} IAT papers; ${ctx.ids.size} questions; ${ctx.images.size} unique images (${(bytes / 1048576).toFixed(1)} MB).`);
+  console.log(`Wrote ${Object.entries(byExam).map(([e, ps]) => `${ps.length} ${e}`).join(", ")} papers; ${ctx.ids.size} questions; ${ctx.images.size} unique images (${(bytes / 1048576).toFixed(1)} MB).`);
+  console.log(`Held back until their figures exist: ${ctx.held.length}`);
+  for (const h of ctx.held) console.log("  " + h);
   console.log(`$-as-maths candidates: ${ctx.dollarMaths.length}`);
   for (const d of ctx.dollarMaths.slice(0, 40)) console.log("  " + d);
   console.log(`Unbalanced \\( \\): ${ctx.unbalanced.length} ${ctx.unbalanced.slice(0, 10).join(" ")}`);

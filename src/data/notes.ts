@@ -1,4 +1,4 @@
-import { EXAMS, EXAM_SLUGS, SUBJECT_NAMES, liveStatus, type ExamSlug, type SubjectId } from "../lib/exams/catalog.ts";
+import { EXAMS, EXAM_SLUGS, LIVE_EXAMS, SUBJECT_NAMES, liveStatus, type ExamSlug, type SubjectId } from "../lib/exams/catalog.ts";
 import { syllabusFor, type SyllabusGroup } from "./syllabus.ts";
 
 /** One price for every subject of every exam. Payments are not live, so nothing can be bought yet. */
@@ -134,6 +134,6 @@ export const subjectFaqs = (note: Note) => [
   },
   {
     q: "Is there anything free to try first?",
-    a: `Yes. Test 1 is free for ${note.examName}${note.exam === "cuet-ug" ? ", and it is live now" : ", and it opens when the paper is released"}.`,
+    a: `Yes. Test 1 is free for ${note.examName}${LIVE_EXAMS.includes(note.exam) ? ", and it is live now" : ", and it opens when the paper is released"}.`,
   },
 ];

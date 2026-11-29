@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/page-metadata";
 import { OfficialAnchor } from "@/components/exam-guide-article";
 import { siteConfig } from "@/data/catalog";
+import { LIVE_EXAMS } from "@/lib/exams/catalog";
 import { syllabusFor } from "@/data/syllabus";
 import { NOTES_CURRENCY, NOTES_PRICE, coverage, noteFor, notes, subjectFaqs, subjectMeta } from "@/data/notes";
 import { NotesNotifyForm } from "../../notify-form";
@@ -132,7 +133,7 @@ export default async function SubjectNotesPage({ params }: Props) {
             <h2 id="nt-next-title">While you wait</h2>
             <p className="gp-lede">
               Test 1 is free for {note.examName}
-              {note.exam === "cuet-ug" ? " and live now" : "; it opens when the paper is released"}. It shows you where to
+              {LIVE_EXAMS.includes(note.exam) ? " and live now" : "; it opens when the paper is released"}. It shows you where to
               spend your revision time.
             </p>
             <p className="gp-links">

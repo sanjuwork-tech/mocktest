@@ -121,7 +121,7 @@ export function isSubjectId(value: string): value is SubjectId {
 }
 
 /** Exams with published papers. Add an exam here the day its Test 1 goes live: every status line on the site reads from this. */
-export const LIVE_EXAMS: readonly ExamSlug[] = ["cuet-ug", "iiser-iat"];
+export const LIVE_EXAMS: readonly ExamSlug[] = ["cuet-ug", "iiser-iat", "niser-nest", "comedk"];
 
 const STATUS_NAME: Record<ExamSlug, string> = { "cuet-ug": "CUET UG", "iiser-iat": "IAT", "niser-nest": "NEST", comedk: "COMEDK" };
 const andList = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
