@@ -19,7 +19,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { blueprintFor } from "@/lib/blueprints/definitions";
-import { EXAMS, EXAM_SLUGS, SUBJECT_DETAILS, SUBJECT_NAMES, isExamSlug, type ExamSlug, type SubjectId } from "@/lib/exams/catalog";
+import { EXAMS, EXAM_SLUGS, LIVE_EXAMS, SUBJECT_DETAILS, SUBJECT_NAMES, isExamSlug, type ExamSlug, type SubjectId } from "@/lib/exams/catalog";
 import { WaitlistForm } from "@/components/waitlist-form";
 
 const SUBJECT_ICONS: Record<SubjectId, typeof Sigma> = {
@@ -78,7 +78,7 @@ export function FreeDiagnosticClient({ initialExam, live }: { initialExam?: stri
     };
   }, []);
 
-  const isLive = (exam: ExamSlug, subject?: SubjectId) => (live ? live.includes(key(exam, subject)) : exam === "cuet-ug");
+  const isLive = (exam: ExamSlug, subject?: SubjectId) => (live ? live.includes(key(exam, subject)) : LIVE_EXAMS.includes(exam));
   const cuetLive = EXAMS["cuet-ug"].subjects.filter((s) => isLive("cuet-ug", s)).length;
   const exam = EXAMS[tab];
   // Hero status line, read from what is actually published so it stays true as papers go live.

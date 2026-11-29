@@ -126,7 +126,18 @@ function textBlocks(input) {
 }
 
 /** A figure the question needs has not been drawn yet: the paper is held back, the rest still convert. */
-class MissingFigure extends Error {}
+export class MissingFigure extends Error {}
+
+/**
+ * A reference may be a bare file name or carry a path such as "COMEDK/images/T04/Q12.png". Everything up to and
+ * including "images/" is dropped and the rest, subfolders included, is resolved inside the exam's images folder.
+ */
+export function figurePath(imageDir, reference) {
+  if (!imageDir) return null;
+  const rel = String(reference).replace(/\\/g, "/").replace(/^(?:.*\/)?images\//, "");
+  const file = path.resolve(imageDir, rel);
+  return file.startsWith(path.resolve(imageDir) + path.sep) ? file : null;
+}
 
 export function stripOption(option) {
   return String(option ?? "").replace(/^\s*[A-D]\)\s*/, "");
@@ -158,13 +169,12 @@ function convertQuestion(q, subject, sourceFile, ctx) {
 
   const stem = toBlocks(q.question);
   if (q.image_reference) {
-    const file = ctx.imageDir && path.join(ctx.imageDir, path.basename(q.image_reference));
+    const file = figurePath(ctx.imageDir, q.image_reference);
     if (!file || !fs.existsSync(file)) throw new MissingFigure(`${externalId}: ${q.image_reference}`);
     const bytes = fs.readFileSync(file);
     const assetId = assetIdFor(bytes);
-    fs.mkdirSync(ASSETS, { recursive: true });
-    fs.writeFileSync(path.join(ASSETS, `${assetId}.png`), bytes);
-    ctx.images.set(assetId, bytes.length);
+    // Kept with the paper and written only if the paper itself is written.
+    ctx.pending.set(assetId, bytes);
     stem.push({ type: "image", assetId, alt: String(q.image_alt || "Diagram for this question").slice(0, 2000) });
   }
   return {
@@ -188,22 +198,50 @@ function writePaper(paper, file, ctx) {
   const parsed = testPaperSchema.safeParse(paper);
   if (!parsed.success) {
     ctx.failures.push(`${file}: ${parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
-    return;
+    return false;
   }
   const { blueprint, issues } = checkPaper(parsed.data);
   if (!blueprint || issues.length) {
     ctx.failures.push(`${file}: ${issues.slice(0, 3).map((i) => `${i.path} ${i.message}`).join("; ")}`);
-    return;
+    return false;
   }
   for (const q of parsed.data.questions) {
     if (ctx.ids.has(q.externalId)) ctx.failures.push(`${file}: duplicate externalId ${q.externalId}`);
     ctx.ids.add(q.externalId);
   }
   ctx.papers.push({ file, data: parsed.data });
+  return true;
+}
+
+/**
+ * Converts one source paper. A paper with an undrawn figure is held back and listed, except Test 1: that is the
+ * free paper a live exam promises, so a missing Test 1 figure fails the whole run and nothing is written.
+ */
+export function convertPaper(ctx, { exam, subject, n, name, file, questions, convert }) {
+  ctx.pending = new Map();
+  const missing = [];
+  const converted = questions.map((q) => {
+    try {
+      return convert(q);
+    } catch (error) {
+      if (!(error instanceof MissingFigure)) throw error;
+      missing.push(error.message);
+      return null;
+    }
+  });
+  if (missing.length) {
+    const line = `${name}: ${missing.join(", ")}`;
+    if (n === 1) ctx.failures.push(`${line} (Test 1 is free and cannot be held back)`);
+    else ctx.held.push(line);
+    return;
+  }
+  const paper = { schemaVersion: "1.0", bundleType: "test_paper", exam, ...(subject ? { subject } : {}), testNumber: n, free: n === 1, language: "en", questions: converted };
+  if (writePaper(paper, file, ctx)) for (const [id, bytes] of ctx.pending) ctx.assets.set(id, bytes);
 }
 
 export function convertAll(repo, { comedkRepo = repo } = {}) {
-  const ctx = { papers: [], failures: [], dollarMaths: [], unbalanced: [], ids: new Set(), images: new Map(), imageDir: null, held: [] };
+  const ctx = { papers: [], failures: [], dollarMaths: [], unbalanced: [], ids: new Set(), assets: new Map(), pending: new Map(), imageDir: null, held: [] };
+  ctx.imageDir = path.join(repo, "CUET", "images");
   for (const [folder, subject] of Object.entries(CUET_FOLDERS)) {
     const dir = path.join(repo, "CUET", folder);
     for (const name of fs.readdirSync(dir).filter((n) => /TEST \d+\.json$/.test(n))) {
@@ -212,18 +250,12 @@ export function convertAll(repo, { comedkRepo = repo } = {}) {
       if (!(n >= 1 && n <= plannedTestsFor("cuet-ug", subject))) continue;
       // Papers with NTA optional sections (A + B1/B2) keep each question's section id.
       const sectioned = Array.isArray(data.optional_sections) && data.optional_sections.length > 0;
-      writePaper(
-        {
-          schemaVersion: "1.0", bundleType: "test_paper", exam: "cuet-ug", subject, testNumber: n,
-          free: n === 1, language: "en",
-          questions: data.questions.map((q) => ({
-            ...convertQuestion(q, subject, name, ctx),
-            ...(sectioned ? { section: q.section } : {}),
-          })),
-        },
-        path.join(OUT, "cuet-ug", subject, `test-${String(n).padStart(2, "0")}.json`),
-        ctx,
-      );
+      convertPaper(ctx, {
+        exam: "cuet-ug", subject, n, name,
+        file: path.join(OUT, "cuet-ug", subject, `test-${String(n).padStart(2, "0")}.json`),
+        questions: data.questions,
+        convert: (q) => ({ ...convertQuestion(q, subject, name, ctx), ...(sectioned ? { section: q.section } : {}) }),
+      });
     }
   }
   for (const spec of SECTIONED_EXAMS) {
@@ -234,40 +266,33 @@ export function convertAll(repo, { comedkRepo = repo } = {}) {
       const name = spec.file(n);
       const data = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
       if (Number(data.test_number) !== n) throw new Error(`${name}: test_number ${data.test_number}`);
-      const missing = [];
-      const questions = data.questions.map((q) => {
-        const subject = SECTIONS[q.section];
-        if (!subject) throw new Error(`${q.id}: unknown section ${q.section}`);
-        try {
+      convertPaper(ctx, {
+        exam: spec.exam, n, name,
+        file: path.join(OUT, spec.exam, `test-${String(n).padStart(2, "0")}.json`),
+        questions: data.questions,
+        convert: (q) => {
+          const subject = SECTIONS[q.section];
+          if (!subject) throw new Error(`${q.id}: unknown section ${q.section}`);
           return convertQuestion(q, subject, name, ctx);
-        } catch (error) {
-          if (!(error instanceof MissingFigure)) throw error;
-          missing.push(error.message);
-          return null;
-        }
+        },
       });
-      if (missing.length) {
-        ctx.held.push(`${name}: ${missing.join(", ")}`);
-        continue;
-      }
-      writePaper(
-        { schemaVersion: "1.0", bundleType: "test_paper", exam: spec.exam, testNumber: n, free: n === 1, language: "en", questions },
-        path.join(OUT, spec.exam, `test-${String(n).padStart(2, "0")}.json`),
-        ctx,
-      );
     }
   }
   ctx.imageDir = null;
   return ctx;
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2);
+/** `<repo> [--comedk <checkout>]`, in either order. */
+export function parseArgs(args) {
   const flag = args.indexOf("--comedk");
   const comedkRepo = flag >= 0 ? args[flag + 1] : undefined;
-  const repo = args.find((a, i) => !a.startsWith("--") && i !== flag + 1);
+  const repo = args.find((a, i) => !a.startsWith("--") && !(flag >= 0 && i === flag + 1));
   if (!repo || (flag >= 0 && !comedkRepo)) throw new Error("Usage: node scripts/import-mock-questions.mjs <repo path> [--comedk <checkout>]");
-  fs.mkdirSync(ASSETS, { recursive: true });
+  return { repo, comedkRepo };
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { repo, comedkRepo } = parseArgs(process.argv.slice(2));
   const ctx = convertAll(repo, { comedkRepo });
   if (ctx.failures.length) {
     console.error(`${ctx.failures.length} validation failures; nothing written:`);
@@ -279,9 +304,11 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, JSON.stringify(data, null, 2));
   }
+  fs.mkdirSync(ASSETS, { recursive: true });
+  for (const [id, bytes] of ctx.assets) fs.writeFileSync(path.join(ASSETS, `${id}.png`), bytes);
   const byExam = Object.groupBy(ctx.papers, (p) => p.data.exam);
-  const bytes = [...ctx.images.values()].reduce((a, b) => a + b, 0);
-  console.log(`Wrote ${Object.entries(byExam).map(([e, ps]) => `${ps.length} ${e}`).join(", ")} papers; ${ctx.ids.size} questions; ${ctx.images.size} unique images (${(bytes / 1048576).toFixed(1)} MB).`);
+  const bytes = [...ctx.assets.values()].reduce((a, b) => a + b.length, 0);
+  console.log(`Wrote ${Object.entries(byExam).map(([e, ps]) => `${ps.length} ${e}`).join(", ")} papers; ${ctx.ids.size} questions; ${ctx.assets.size} unique images (${(bytes / 1048576).toFixed(1)} MB).`);
   console.log(`Held back until their figures exist: ${ctx.held.length}`);
   for (const h of ctx.held) console.log("  " + h);
   console.log(`$-as-maths candidates: ${ctx.dollarMaths.length}`);
