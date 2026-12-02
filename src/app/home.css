@@ -305,3 +305,99 @@
 .hp-legend .hp-answered::before { border-color: #2f7d32; background: #2f7d32; }
 .hp-legend .hp-unanswered::before { border-color: #c9372c; background: #c9372c; }
 .hp-legend .hp-marked::before { border-color: #6e2a74; background: #6e2a74; }
+
+/* Predictors band, straight after the hero: navy so it reads as its own offer, not another exam card. */
+.home-predictors {
+  display: grid;
+  gap: 24px;
+  padding-block: 28px;
+  padding-inline: 24px;
+  border-radius: 24px;
+  background: var(--navy);
+  color: white;
+}
+.home-predictors-copy {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.home-predictors .eyebrow {
+  color: var(--lime);
+}
+.home-predictors h2 {
+  font-family: var(--font-newsreader), serif;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.home-predictors-copy p {
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 34rem;
+}
+.home-predictors .text-link {
+  color: var(--lime);
+}
+.home-predictor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.home-predictor-list a {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  min-height: 76px;
+  padding: 16px 48px 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: white;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.home-predictor-list a:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: var(--lime);
+}
+.home-predictor-list a:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+.home-predictor-list strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.home-predictor-list span {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.home-predictor-list svg {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--lime);
+}
+@media (min-width: 640px) {
+  .home-predictor-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .home-predictors {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 40px;
+    padding: 40px;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-predictor-list a {
+    transition: none;
+  }
+}

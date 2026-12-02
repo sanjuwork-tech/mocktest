@@ -16,6 +16,7 @@ import josaaJson from "@/data/predictors/jee/josaa-2026-final.json";
 import { PredictorForm } from "../jee-main-rank-predictor/predictor-form";
 import { UpdatesSignup } from "../jee-main-rank-predictor/updates-signup";
 import { ToolFrame, type Faq } from "../jee-main-rank-predictor/tool-frame";
+import { BackupExams } from "@/components/backup-exams";
 
 // Server-only: the dataset is read here and only matching rows are rendered, so the browser never downloads it.
 const data = josaaJson as unknown as JosaaData;
@@ -24,6 +25,8 @@ const { meta } = data;
 const PATH = "/tools/jee-main-college-predictor";
 const TOOL = "jee-main-college-predictor";
 const SHOW_PER_BAND = 60;
+/** Shown before the "Show more" fold; the rest of each band stays one tap away. */
+const SHOW_FIRST = 10;
 
 export const metadata = pageMetadata(
   "JEE Main College Predictor: NITs, IIITs",
@@ -143,6 +146,7 @@ export default async function JeeMainCollegePredictorPage({ searchParams }: { se
           <em>predictor.</em>
         </>
       }
+      lead="Your JEE Main rank, category and home state, matched against JoSAA's final-round closing ranks."
       summary={SUMMARY}
       faqs={FAQS}
       dateModified={meta.checkedOn}
@@ -235,12 +239,21 @@ export default async function JeeMainCollegePredictorPage({ searchParams }: { se
                     <summary>
                       {BAND_TEXT[band].title} <span>({fmt(items.length)})</span>
                     </summary>
-                    <p className="jeep-small">{BAND_TEXT[band].note}</p>
-                    <ResultList items={items.slice(0, SHOW_PER_BAND)} />
-                    {items.length > SHOW_PER_BAND && (
-                      <p className="jeep-small">
-                        Showing the first {SHOW_PER_BAND} of {fmt(items.length)}. Narrow the list with the Institutes filter.
-                      </p>
+                    <p className="jeep-small">{BAND_TEXT[band].note} Most sought-after seats first.</p>
+                    <ResultList items={items.slice(0, SHOW_FIRST)} />
+                    {items.length > SHOW_FIRST && (
+                      <details className="jeep-more">
+                        <summary>
+                          Show {fmt(Math.min(items.length, SHOW_PER_BAND) - SHOW_FIRST)} more {BAND_TEXT[band].title.toLowerCase()}{" "}
+                          options
+                        </summary>
+                        <ResultList items={items.slice(SHOW_FIRST, SHOW_PER_BAND)} />
+                        {items.length > SHOW_PER_BAND && (
+                          <p className="jeep-small">
+                            Showing the first {SHOW_PER_BAND} of {fmt(items.length)}. Narrow the list with the Institutes filter.
+                          </p>
+                        )}
+                      </details>
                     )}
                   </details>
                 );
@@ -253,6 +266,7 @@ export default async function JeeMainCollegePredictorPage({ searchParams }: { se
           )}
         </section>
       )}
+      {results && <BackupExams from="jee" />}
 
       <section className="jeep-section" aria-labelledby="jeep-how">
         <h2 id="jeep-how">How the predictor works</h2>
@@ -347,17 +361,6 @@ export default async function JeeMainCollegePredictorPage({ searchParams }: { se
             — Round 5 is the final round.
           </li>
         </ul>
-      </section>
-
-      <section className="jeep-section jeep-cta" aria-labelledby="jeep-practice">
-        <h2 id="jeep-practice">Keep your options open</h2>
-        <p>
-          Many engineering and science seats sit outside JoSAA. If you are also taking COMEDK UGET, IISER IAT, NEST or CUET
-          UG, Test 1 of each OurMocks series is free, on the official pattern and marking.
-        </p>
-        <Link className="button-primary" href="/free-diagnostic">
-          Try a free mock test
-        </Link>
       </section>
     </ToolFrame>
   );

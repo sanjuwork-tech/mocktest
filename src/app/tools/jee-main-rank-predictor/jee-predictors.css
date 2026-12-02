@@ -262,9 +262,6 @@ ol.jeep-list {
 .jeep-related ul .text-link {
   min-height: 44px;
 }
-.jeep-cta .button-primary {
-  margin-top: 16px;
-}
 @media (max-width: 720px) {
   .jeep-grid {
     grid-template-columns: 1fr;
@@ -275,4 +272,28 @@ ol.jeep-list {
   .jeep-big strong {
     font-size: 34px;
   }
+}
+
+/* "Show more" inside a band: a plain button-like row, not another band heading. */
+.jeep-band .jeep-more > summary {
+  display: inline-flex;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: white;
+  font-size: 14px;
+  color: var(--navy);
+}
+.jeep-band .jeep-more > summary::before {
+  content: none;
+}
+.jeep-band .jeep-more[open] > summary {
+  display: none;
+}
+
+/* The form is the point of the page: keep it close to the heading. */
+.jeep-body > .jeep-card:first-child {
+  margin-top: 0;
 }

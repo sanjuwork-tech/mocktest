@@ -189,6 +189,7 @@ export function predictColleges(data: JosaaData, input: PredictInput): Predictio
       homeStateAssumed: Boolean(inst.homeStateAssumed) && (quota === "HS" || quota === "OS"),
     });
   }
-  // Most comfortable first within each band: lowest ratio of your rank to the closing rank.
-  return out.sort((a, b) => a.rankUsed / a.closing - b.rankUsed / b.closing);
+  // Most sought-after first: the highest ratio of your rank to the closing rank is the hardest seat
+  // still in reach, so within each band students see the best options before the safest ones.
+  return out.sort((a, b) => b.rankUsed / b.closing - a.rankUsed / a.closing);
 }

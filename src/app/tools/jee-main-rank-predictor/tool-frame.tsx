@@ -11,6 +11,7 @@ export function ToolFrame({
   path,
   name,
   title,
+  lead,
   summary,
   faqs,
   dateModified,
@@ -19,6 +20,9 @@ export function ToolFrame({
   path: string;
   name: string;
   title: ReactNode;
+  /** One line under the heading, so the form starts on the first screen of a phone. */
+  lead: string;
+  /** The full description: schema and the "About this tool" paragraph below the tool. */
   summary: string;
   faqs: Faq[];
   dateModified: string;
@@ -67,15 +71,19 @@ export function ToolFrame({
         </nav>
         <p className="eyebrow">Free tool · JEE Main</p>
         <h1>{title}</h1>
-        <p className="hero-copy">{summary}</p>
+        <p className="hero-copy">{lead}</p>
         <p className="jeep-disclaimer">
-          Estimates only. OurMocks is independent and not affiliated with NTA, JoSAA or CSAB. Always check official
-          results and counselling notices.
+          Estimates from official data. OurMocks is not affiliated with NTA, JoSAA or CSAB; check official notices.
         </p>
       </section>
 
       <div className="page-shell jeep-body">
         {children}
+
+        <section className="jeep-section" aria-labelledby="jeep-about">
+          <h2 id="jeep-about">About this tool</h2>
+          <p>{summary}</p>
+        </section>
 
         <section className="exam-faqs jeep-section" aria-labelledby="jeep-faq">
           <h2 id="jeep-faq">Frequently asked questions</h2>

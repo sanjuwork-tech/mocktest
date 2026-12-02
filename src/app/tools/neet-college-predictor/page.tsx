@@ -13,6 +13,7 @@ import {
 } from "@/lib/predictors/neet";
 import { AIQ_2025_META, AIQ_2025_ROWS } from "@/data/predictors/neet/aiq-closing-ranks";
 import { NeetPredictorForm } from "../neet-rank-predictor/neet-predictor-form";
+import { BackupExams } from "@/components/backup-exams";
 import "../neet-rank-predictor/neet-predictor.css";
 
 const PATH = "/tools/neet-college-predictor";
@@ -234,12 +235,6 @@ export default async function NeetCollegePredictorPage({
       </section>
 
       <div className="page-shell section-space">
-        <p className="neetp-summary">
-          Enter your NEET UG All India Rank and category to see which government MBBS and BDS seats closed near it in MCC
-          All India Quota counselling 2025. Every closing rank comes from MCC&apos;s published round results. We sort
-          seats into likely, borderline and reach, and explain exactly how. State quota seats are not included.
-        </p>
-
         <div className="neetp-layout">
           <NeetPredictorForm
             mode="college"
@@ -248,6 +243,13 @@ export default async function NeetCollegePredictorPage({
           <Results q={q} />
         </div>
         <BandLists q={q} />
+        {q && <BackupExams from="neet" />}
+
+        <p className="neetp-summary">
+          Enter your NEET UG All India Rank and category to see which government MBBS and BDS seats closed near it in MCC
+          All India Quota counselling 2025. Every closing rank comes from MCC&apos;s published round results. We sort
+          seats into likely, borderline and reach, and explain exactly how. State quota seats are not included.
+        </p>
 
         <section className="neetp-section" aria-labelledby="neetp-how">
           <h2 id="neetp-how">How it works</h2>

@@ -296,3 +296,13 @@
 .neetp-bands {
   min-width: 0;
 }
+.neetp-result .neetp-wide {
+  padding: 10px 12px;
+  border-left: 3px solid var(--lime);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0 8px 8px 0;
+  font-size: 15px;
+}
+.neetp-summary {
+  margin-top: 32px;
+}

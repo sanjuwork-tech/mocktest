@@ -1,0 +1,53 @@
+.backup-exams {
+  margin-top: 20px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--mist);
+  color: var(--navy);
+}
+.backup-exams h2 {
+  font-family: var(--font-newsreader), serif;
+  font-size: clamp(22px, 3.4vw, 28px);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.backup-exams > p {
+  margin-top: 8px;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.backup-exams ul {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.backup-exams li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  background: white;
+  border-top: 3px solid var(--exam-color);
+  min-width: 0;
+}
+.backup-exams li > span:not(.backup-links) {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #43516d;
+}
+.backup-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.backup-exams .card-link {
+  color: var(--navy);
+  margin-top: 0;
+}

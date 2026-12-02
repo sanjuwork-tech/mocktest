@@ -6,6 +6,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
+import { PREDICTORS } from "@/data/tools";
 import "./site-chrome.css";
 
 /** Planning pages for a Class 12 student, grouped under one menu (the old /resources hub now redirects to the first). */
@@ -17,25 +18,75 @@ const PLAN_ITEMS = [
   { href: "/blog", title: "Guides", subtitle: "Explainers that cite the official bulletins" },
 ];
 
+/** The predictors bring most search visitors, so they get their own menu instead of a vague "Free tools" link. */
+const TOOL_ITEMS = [
+  ...PREDICTORS,
+  { href: "/tools/score-calculator", title: "Score calculator", subtitle: "Your score under each exam's official marking" },
+  { href: "/tools", title: "All free tools", subtitle: "Every predictor and calculator in one place" },
+];
+
+type MenuItem = { href: string; title: string; subtitle: string };
+
 const isPlanPath = (path: string) =>
   PLAN_ITEMS.some((item) => path === item.href || path.startsWith(`${item.href}/`));
+
+/** A desktop dropdown: opens on click, closes on Escape, outside click, focus leaving it, or choosing an item. */
+function DropMenu({ id, label, items, active, pathname }: { id: string; label: string; items: MenuItem[]; active: boolean; pathname: string }) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (!wrap.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
+  }, [open]);
+
+  return (
+    <div
+      ref={wrap}
+      className="sh-menu"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        className="sh-menu-toggle"
+        data-active={active || undefined}
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {label} <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <ul id={id} className="sh-menu-panel" hidden={!open}>
+        {items.map((item) => (
+          <li key={item.href}>
+            <Link href={item.href} aria-current={pathname === item.href ? "page" : undefined} onClick={() => setOpen(false)}>
+              <strong>{item.title}</strong>
+              <span>{item.subtitle}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
   const mobileMenu = useRef<HTMLDetailsElement>(null);
-  const planWrap = useRef<HTMLDivElement>(null);
-  const planToggle = useRef<HTMLButtonElement>(null);
-  const [planOpen, setPlanOpen] = useState(false);
-
-  // Click or tap outside the open menu closes it.
-  useEffect(() => {
-    if (!planOpen) return;
-    const onPointer = (event: PointerEvent) => {
-      if (!planWrap.current?.contains(event.target as Node)) setPlanOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointer);
-    return () => document.removeEventListener("pointerdown", onPointer);
-  }, [planOpen]);
 
   const closeMobile = () => {
     if (mobileMenu.current) mobileMenu.current.open = false;
@@ -60,45 +111,15 @@ export function SiteHeader() {
               Explore exams
             </Link>
 
-            <div
-              ref={planWrap}
-              className="sh-menu"
-              onKeyDown={(event) => {
-                if (event.key === "Escape" && planOpen) {
-                  setPlanOpen(false);
-                  planToggle.current?.focus();
-                }
-              }}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPlanOpen(false);
-              }}
-            >
-              <button
-                ref={planToggle}
-                type="button"
-                className="sh-menu-toggle"
-                data-active={planActive || undefined}
-                aria-expanded={planOpen}
-                aria-controls="sh-plan-menu"
-                onClick={() => setPlanOpen((open) => !open)}
-              >
-                After Class 12 <ChevronDown size={16} aria-hidden="true" />
-              </button>
-              <ul id="sh-plan-menu" className="sh-menu-panel" hidden={!planOpen}>
-                {PLAN_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} aria-current={current(pathname === item.href)} onClick={() => setPlanOpen(false)}>
-                      <strong>{item.title}</strong>
-                      <span>{item.subtitle}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <DropMenu id="sh-plan-menu" label="After Class 12" items={PLAN_ITEMS} active={planActive} pathname={pathname} />
 
-            <Link href="/tools" aria-current={current(pathname.startsWith("/tools"))}>
-              Free tools
-            </Link>
+            <DropMenu
+              id="sh-tools-menu"
+              label="Predictors"
+              items={TOOL_ITEMS}
+              active={pathname.startsWith("/tools")}
+              pathname={pathname}
+            />
             <Link href="/test-series" aria-current={current(pathname.startsWith("/test-series"))}>
               Test series
             </Link>
@@ -146,9 +167,18 @@ export function SiteHeader() {
                   </li>
                 ))}
               </ul>
-              <Link href="/tools" onClick={closeMobile} aria-current={current(pathname.startsWith("/tools"))}>
-                Free tools
-              </Link>
+              <p className="sh-mobile-label" id="sh-mobile-tools">
+                Rank and college predictors
+              </p>
+              <ul aria-labelledby="sh-mobile-tools" className="sh-mobile-group">
+                {TOOL_ITEMS.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} onClick={closeMobile} aria-current={current(pathname === item.href)}>
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
               <Link href="/test-series" onClick={closeMobile} aria-current={current(pathname.startsWith("/test-series"))}>
                 Test series
               </Link>

@@ -9,6 +9,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeExamPreview } from "@/components/home-exam-preview";
 import { exams } from "@/data/exams";
 import { freeTestHref, paymentsEnabled, products } from "@/data/catalog";
+import { PREDICTORS } from "@/data/tools";
 import "./home.css";
 
 export const dynamic = "force-static";
@@ -46,6 +47,32 @@ export default function HomePage() {
           </div>
         </div>
         <HomeExamPreview />
+      </section>
+
+      {/* JEE and NEET students arrive in results season looking for these; it is also when backup exams matter most. */}
+      <section className="page-shell home-predictors" aria-labelledby="home-predictors-title">
+        <div className="home-predictors-copy">
+          <p className="eyebrow">Free rank and college predictors</p>
+          <h2 id="home-predictors-title">Got your JEE Main or NEET result?</h2>
+          <p>
+            See your estimated rank and the colleges that closed near it last year, worked out from official NTA, JoSAA
+            and MCC data.
+          </p>
+          <Link href="/tools" className="text-link">
+            All free tools <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="home-predictor-list">
+          {PREDICTORS.map((tool) => (
+            <li key={tool.href}>
+              <Link href={tool.href}>
+                <strong>{tool.title}</strong>
+                <span>{tool.subtitle}</span>
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="page-shell section-space home-exams" aria-labelledby="home-exams-title">

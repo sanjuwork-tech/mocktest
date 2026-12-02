@@ -69,6 +69,14 @@ describe("JEE Main college predictor", () => {
     const noCat = predictColleges(data, { crl: 20000, category: "SC", gender: "male", homeState: "Kerala" });
     assert.ok(noCat.every((p) => p.seatType === "OPEN"));
   });
+
+  it("lists the most sought-after seat first within each band", () => {
+    const all = predictColleges(data, { crl: 45000, category: "OPEN", gender: "male", homeState: "Bihar" });
+    const likely = all.filter((p) => p.band === "likely");
+    assert.ok(likely.length > 1);
+    const ratio = (p) => p.rankUsed / p.closing;
+    for (let i = 1; i < likely.length; i++) assert.ok(ratio(likely[i - 1]) >= ratio(likely[i]));
+  });
 });
 
 describe("tool submissions", () => {

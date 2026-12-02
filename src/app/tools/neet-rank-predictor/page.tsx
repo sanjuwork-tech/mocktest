@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/data/catalog";
 import { NEET_2026, NEET_2026_ANCHORS, estimateRank, type RankEstimate } from "@/lib/predictors/neet";
 import { NeetPredictorForm } from "./neet-predictor-form";
+import { BackupExams } from "@/components/backup-exams";
 import "./neet-predictor.css";
 
 const PATH = "/tools/neet-rank-predictor";
@@ -73,20 +74,33 @@ function ResultCard({ est }: { est: RankEstimate | null }) {
       </section>
     );
   }
-  const exact = est.kind === "exact";
   return (
     <section id="result" tabIndex={-1} className="neetp-result" aria-live="polite">
       <p className="eyebrow">Estimate for {est.marks} marks, using 2026 data</p>
-      <p className="neetp-big">
-        AIR {n(est.best)} – {n(est.worst)}
-        <small>
-          {est.kind === "top"
-            ? "At or above the 2026 top score."
-            : exact
-              ? `${n(est.worst)} candidates scored ${est.marks} or more in 2026.`
-              : `Rough middle value: about ${n(est.central)}`}
-        </small>
-      </p>
+      {est.kind === "range" ? (
+        // Lead with one number a student can plan with; the true range follows, with a warning when it is wide.
+        <p className="neetp-big">
+          About AIR {n(est.central)}
+          <small>
+            Somewhere between AIR {n(est.best)} and {n(est.worst)}
+          </small>
+        </p>
+      ) : (
+        <p className="neetp-big">
+          AIR {n(est.best)} – {n(est.worst)}
+          <small>
+            {est.kind === "top"
+              ? "At or above the 2026 top score."
+              : `${n(est.worst)} candidates scored ${est.marks} or more in 2026.`}
+          </small>
+        </p>
+      )}
+      {est.kind === "range" && est.worst > est.best * 3 && (
+        <p className="neetp-wide">
+          NTA publishes few score counts near {est.marks} marks, so your real rank could be well above or below the
+          middle value. Use it as a guide, not a promise.
+        </p>
+      )}
       {est.kind === "range" && (
         <p>
           In 2026, {n(est.upper.count)} candidates scored {est.upper.marks} or more and{" "}
@@ -168,16 +182,17 @@ export default async function NeetRankPredictorPage({
       </section>
 
       <div className="page-shell section-space">
+        <div className="neetp-layout">
+          <NeetPredictorForm mode="rank" initial={{ marks: raw }} />
+          <ResultCard est={est} />
+        </div>
+        {est && (est.kind === "range" || est.kind === "exact" || est.kind === "below-qualifying") && <BackupExams from="neet" />}
+
         <p className="neetp-summary">
           Enter your NEET UG marks out of 720 to see the All India Rank range that score matched in NEET UG 2026. We use
           only NTA&apos;s published numbers: score counts from the result press release and the category cut-offs. So you
           get an honest range with a rough middle value, not a falsely precise single rank.
         </p>
-
-        <div className="neetp-layout">
-          <NeetPredictorForm mode="rank" initial={{ marks: raw }} />
-          <ResultCard est={est} />
-        </div>
 
         <section className="neetp-section" aria-labelledby="neetp-how">
           <h2 id="neetp-how">How it works</h2>

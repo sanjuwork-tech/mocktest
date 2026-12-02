@@ -4,6 +4,7 @@ import { ADVANCED_CUTOFFS, JEE_MAIN_COHORTS, estimateCrl, isValidPercentile, ran
 import { PredictorForm } from "./predictor-form";
 import { UpdatesSignup } from "./updates-signup";
 import { ToolFrame, type Faq } from "./tool-frame";
+import { BackupExams } from "@/components/backup-exams";
 
 const PATH = "/tools/jee-main-rank-predictor";
 const TOOL = "jee-main-rank-predictor";
@@ -63,6 +64,7 @@ export default async function JeeMainRankPredictorPage({ searchParams }: { searc
           <em>predictor.</em>
         </>
       }
+      lead="Your JEE Main percentile turned into an estimated All-India rank, with the working shown."
       summary={SUMMARY}
       faqs={FAQS}
       dateModified={CHECKED}
@@ -107,8 +109,8 @@ export default async function JeeMainRankPredictorPage({ searchParams }: { searc
                 much the size of the year&apos;s field alone moves the number.
               </p>
               <p>
-                <Link className="text-link" href={`/tools/jee-main-college-predictor?rank=${estimates[0].rank}#form`}>
-                  See NITs, IIITs and GFTIs near this rank →
+                <Link className="button-primary" href={`/tools/jee-main-college-predictor?rank=${estimates[0].rank}#form`}>
+                  See NITs, IIITs and GFTIs near this rank
                 </Link>
               </p>
               <UpdatesSignup tool={TOOL} inputs={{ p: percentile }} />
@@ -116,6 +118,7 @@ export default async function JeeMainRankPredictorPage({ searchParams }: { searc
           )}
         </section>
       )}
+      {valid && estimates && <BackupExams from="jee" />}
 
       <section className="jeep-section" aria-labelledby="jeep-how">
         <h2 id="jeep-how">How the estimate works</h2>
@@ -204,17 +207,6 @@ export default async function JeeMainRankPredictorPage({ searchParams }: { searc
           </li>
         </ul>
         <p className="jeep-small">All checked on {CHECKED}.</p>
-      </section>
-
-      <section className="jeep-section jeep-cta" aria-labelledby="jeep-practice">
-        <h2 id="jeep-practice">Practise for your other entrance exams</h2>
-        <p>
-          A rank estimate tells you where you stand; timed practice moves it. OurMocks does not offer JEE Main mocks, but if
-          you are also taking CUET UG, IISER IAT, NEST or COMEDK, Test 1 of each is free with time-per-question analysis.
-        </p>
-        <Link className="button-primary" href="/free-diagnostic">
-          Try a free mock test
-        </Link>
       </section>
     </ToolFrame>
   );
