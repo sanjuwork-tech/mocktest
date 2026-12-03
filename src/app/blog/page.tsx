@@ -9,7 +9,7 @@ import "./blog.css";
 
 export const metadata = pageMetadata(
   "CUET, IAT, NEST & COMEDK 2027 Guides",
-  "Exam explainers and preparation guides for CUET UG, IISER IAT, NISER NEST and COMEDK UGET — each checked against the official bulletin it cites.",
+  "Exam explainers and preparation guides for CUET UG 2027, IISER IAT 2027, NISER NEST 2027 and COMEDK UGET 2027 — each checked against the official bulletin it cites.",
   "/blog",
 );
 

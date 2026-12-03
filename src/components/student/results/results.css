@@ -1015,3 +1015,15 @@ th .rx-sub {
     display: none;
   }
 }
+
+/* Phones: wide tables scroll inside their own region with the row label pinned. */
+@media (max-width: 600px) {
+  .rx-table-plain tbody th,
+  .rx-table-plain thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: white;
+    box-shadow: 1px 0 0 var(--line);
+  }
+}

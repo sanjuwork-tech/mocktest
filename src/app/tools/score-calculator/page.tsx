@@ -6,8 +6,8 @@ import { siteConfig } from "@/data/catalog";
 import "@/components/guide-page.css";
 
 export const metadata = pageMetadata(
-  "CUET, IAT, NEST & COMEDK Score Calculator",
-  "Work out your CUET UG, IISER IAT, NEST or COMEDK score from your correct and wrong answers, using each exam's official marking scheme.",
+  "CUET UG, IAT, NEST & COMEDK 2027 Score Calculator",
+  "Work out your CUET UG 2027, IISER IAT 2027, NEST 2027 or COMEDK 2027 score from your correct and wrong answers, using each exam's official marking scheme.",
   "/tools/score-calculator",
 );
 

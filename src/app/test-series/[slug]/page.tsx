@@ -5,6 +5,7 @@ import {
   bundleSaving,
   formatRupees,
   freeTestHref,
+  PAYMENTS_SOON,
   paymentsEnabled,
   products,
   siteConfig,
@@ -223,9 +224,8 @@ export default async function TestSeriesDetailPage({ params }: Props) {
                 />
               ) : (
                 <p className="ts-status">
-                  <strong>Enrolment opens soon</strong>
-                  Paid enrolment hasn&apos;t opened yet. Price and access details
-                  are confirmed when it opens.
+                  <strong>{PAYMENTS_SOON.short}</strong>
+                  {PAYMENTS_SOON.message}
                 </p>
               )}
               <Link
@@ -236,7 +236,7 @@ export default async function TestSeriesDetailPage({ params }: Props) {
               </Link>
               {!open && (
                 <a href="#waitlist" className="text-link">
-                  Tell me when enrolment opens
+                  Join the waitlist
                 </a>
               )}
             </div>

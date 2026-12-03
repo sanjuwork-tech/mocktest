@@ -1,0 +1,74 @@
+/* Predictor contact step: name, mobile and consent, asked once before results.
+   Selectors are qualified so the tool forms' generic fieldset/label rules don't override them. */
+form fieldset.pc-box {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  min-width: 0;
+}
+form fieldset.pc-box legend {
+  padding: 0 6px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.pc-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+.pc-box .pc-field {
+  display: grid;
+  align-items: stretch;
+  min-height: 0;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--navy);
+}
+.pc-box .pc-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-weight: 400;
+  color: var(--navy);
+}
+.pc-box .pc-field input:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.pc-choices {
+  display: grid;
+  gap: 8px;
+}
+.pc-box .pc-choices label,
+.pc-box .pc-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--navy);
+}
+.pc-box .pc-choices input,
+.pc-box .pc-agree input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--blue);
+}
+.pc-agree a {
+  color: var(--blue-ink);
+  text-decoration: underline;
+}
+.pc-box small {
+  color: var(--line-strong);
+}

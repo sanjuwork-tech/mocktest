@@ -4,13 +4,14 @@ import {
   exchangeGoogleCode,
   mockGoogleLoginAllowed,
   OAUTH_STATE_COOKIE,
+  publicOrigin,
 } from "@/server/student-auth";
 import { safeEqual } from "@/server/security";
 import { getProfile } from "@/server/student-profile";
 
 export async function GET(request: NextRequest) {
   const url = request.nextUrl;
-  const origin = url.origin;
+  const origin = publicOrigin(request);
   const fail = (code: string) => {
     const response = NextResponse.redirect(`${origin}/student/login?error=${code}`);
     response.cookies.delete({ name: OAUTH_STATE_COOKIE, path: "/api/auth/google" });

@@ -5,16 +5,16 @@ import { publishedTests } from "@/server/student-tests";
 import { FreeDiagnosticClient } from "./client";
 
 export const metadata = pageMetadata(
-  "Free Test 1: CUET UG, IISER IAT, NEST, COMEDK Mocks",
+  "Free Test 1: CUET UG 2027, IISER IAT 2027, NEST 2027, COMEDK 2027 Mocks",
   `Test 1 is free for every exam we cover. ${liveStatus()}`,
   "/free-diagnostic",
   [
     "free full length mock test",
-    "free CUET mock test",
+    "free CUET UG 2027 mock test",
     "CUET UG full test free",
-    "free IISER IAT mock test",
-    "free NEST mock test",
-    "free COMEDK mock test",
+    "free IISER IAT 2027 mock test",
+    "free NEST 2027 mock test",
+    "free COMEDK 2027 mock test",
   ],
 );
 

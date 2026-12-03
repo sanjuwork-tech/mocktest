@@ -12,7 +12,9 @@ function client() {
     ? Number(process.env.DATABASE_POOL_SIZE)
     : undefined;
   const max =
-    configuredMax ?? (process.env.NODE_ENV === "production" ? 5 : 3); // per serverless instance, behind the Neon pooler
+    // Default 5 suits Vercel (one pool per serverless instance, behind the Neon pooler). On a long-running
+    // server (Kuberns, Docker) set DATABASE_POOL_SIZE=15: one shared pool, well under Postgres's 100 connections.
+    configuredMax ?? (process.env.NODE_ENV === "production" ? 5 : 3);
   if (!Number.isInteger(max) || max < 1 || max > 50)
     throw new Error("Invalid database pool size");
   return (

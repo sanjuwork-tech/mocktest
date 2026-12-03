@@ -194,10 +194,10 @@ describe("NTA optional sections (CUET Accountancy, Mathematics, Computer Science
     assert.ok(checkPaper(paper({}, qs)).issues.some((i) => i.path === "questions[0].section"));
   });
 
-  it("Accountancy plans 16 tests; other subjects 15", () => {
+  it("every CUET subject plans 15 tests, Accountancy included (its 16th paper stays unpublished)", () => {
     const acc = (n) => paper({ subject: "accountancy", testNumber: n }, sectioned("accountancy", { A: 40, B1: 10, B2: 10 }));
-    assert.deepEqual(checkPaper(acc(16)).issues, []);
-    assert.ok(checkPaper(acc(17)).issues.some((i) => i.path === "testNumber"));
+    assert.deepEqual(checkPaper(acc(15)).issues, []);
+    assert.ok(checkPaper(acc(16)).issues.some((i) => i.path === "testNumber"));
     assert.ok(checkPaper(maths(undefined, { testNumber: 16 })).issues.some((i) => i.path === "testNumber"));
   });
 

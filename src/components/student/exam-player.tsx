@@ -82,6 +82,8 @@ function Player({ attemptId }: { attemptId: string }) {
   const finished = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
+  const paletteToggle = useRef<HTMLButtonElement>(null);
+  const paletteClose = useRef<HTMLButtonElement>(null);
   const visitedKey = `ourmocks:visited:${attemptId}`;
 
   const goToResults = useCallback(() => {
@@ -303,6 +305,23 @@ function Player({ attemptId }: { attemptId: string }) {
     return () => window.removeEventListener("beforeunload", warn);
   }, [flush]);
 
+  // Phone drawer: Esc closes it from anywhere, focus moves in on open and returns to the toggle on close.
+  const drawerWasOpen = useRef(false);
+  useEffect(() => {
+    if (!paletteOpen) {
+      if (drawerWasOpen.current && window.matchMedia("(max-width: 760px)").matches) paletteToggle.current?.focus();
+      drawerWasOpen.current = false;
+      return;
+    }
+    drawerWasOpen.current = true;
+    if (window.matchMedia("(max-width: 760px)").matches) paletteClose.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPaletteOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [paletteOpen]);
+
   useEffect(() => () => {
     if (retryTimer.current) clearTimeout(retryTimer.current);
     if (saveSoon.current) clearTimeout(saveSoon.current);
@@ -368,8 +387,14 @@ function Player({ attemptId }: { attemptId: string }) {
           </strong>
           <span>left</span>
         </div>
-        <button className="student-secondary palette-toggle" onClick={() => setPaletteOpen(true)} aria-expanded={paletteOpen}>
-          <LayoutGrid size={16} aria-hidden="true" /> Questions
+        <button
+          ref={paletteToggle}
+          className="student-secondary palette-toggle"
+          onClick={() => setPaletteOpen(true)}
+          aria-expanded={paletteOpen}
+          aria-controls="question-palette"
+        >
+          <LayoutGrid size={16} aria-hidden="true" /> Questions ({questions.length})
         </button>
       </header>
 
@@ -452,6 +477,7 @@ function Player({ attemptId }: { attemptId: string }) {
             </button>
             <button
               className="student-secondary mark-button"
+              aria-label="Mark for review and go to next question"
               onClick={() => {
                 queue(q.assignmentId, { marked: true });
                 // On the last question there is no next one, so offer review and submit instead.
@@ -459,32 +485,34 @@ function Player({ attemptId }: { attemptId: string }) {
                 else go(current + 1);
               }}
             >
-              <Flag size={16} /> Mark for Review &amp; Next
+              <Flag size={16} aria-hidden="true" />
+              <span className="lbl-long">Mark for Review &amp; Next</span>
+              <span className="lbl-short" aria-hidden="true">Review</span>
             </button>
             <button
               className="student-secondary"
+              aria-label="Clear response"
               onClick={() => queue(q.assignmentId, { value: null })}
               disabled={!answer?.value}
             >
-              Clear Response
+              <span className="lbl-long">Clear Response</span>
+              <span className="lbl-short" aria-hidden="true">Clear</span>
             </button>
             <button className="student-text-button" onClick={() => go(current - 1)} disabled={current === 0}>
               <ArrowLeft size={16} /> Previous
             </button>
+            <button className="student-secondary submit-inline" onClick={() => dialog.current?.showModal()}>
+              Submit <Send size={16} aria-hidden="true" />
+            </button>
           </div>
         </section>
 
-        <aside
-          className={`test-sidebar exam-palette${paletteOpen ? " is-open" : ""}`}
-          aria-label="Question palette"
-          onKeyDown={(e) => {
-            if (e.key === "Escape" && paletteOpen) setPaletteOpen(false);
-          }}
-        >
+        <div className={`palette-backdrop${paletteOpen ? " is-open" : ""}`} onClick={() => setPaletteOpen(false)} aria-hidden="true" />
+        <aside id="question-palette" className={`test-sidebar exam-palette${paletteOpen ? " is-open" : ""}`} aria-label="Question palette">
           <div className="student-panel">
             <div className="section-heading">
               <h2>{section.name}</h2>
-              <button className="student-text-button palette-close" onClick={() => setPaletteOpen(false)} aria-label="Close question palette">
+              <button ref={paletteClose} className="student-text-button palette-close" onClick={() => setPaletteOpen(false)} aria-label="Close question palette">
                 <X size={18} />
               </button>
             </div>

@@ -17,15 +17,15 @@ const EXAM_OPTIONS = [
   { id: "iiser-iat", label: "IISER IAT 2027 mock series" },
   { id: "niser-nest", label: "NISER NEST 2027 mock series" },
   { id: "comedk", label: "COMEDK UGET 2027 mock series" },
-  { id: "bundle-cuet-iiser", label: "CUET + IISER Combo Pass" },
-  { id: "bundle-science-trio", label: "Science Trio (IISER + NEST + CUET)" },
-  { id: "cuet-ug", label: "CUET UG full series (15–16 tests per subject)" },
+  { id: "bundle-cuet-iiser", label: "CUET UG + IISER IAT Combo Pass 2027" },
+  { id: "bundle-science-trio", label: "Science Trio 2027 (IISER + NEST + CUET)" },
+  { id: "cuet-ug", label: "CUET UG 2027 full series (15–16 tests per subject)" },
 ];
 
 export function WaitlistForm({
   defaultExam = "all-access",
   headline = "Join the Priority Waitlist",
-  subheadline = "Be the first to know when full test series for IISER IAT, NEST, COMEDK, and multi-exam bundles go live.",
+  subheadline = "Be the first to know when full test series for IISER IAT 2027, NEST 2027, COMEDK 2027, and multi-exam bundles go live.",
   source = "waitlist_component",
 }: WaitlistFormProps) {
   const [email, setEmail] = useState("");

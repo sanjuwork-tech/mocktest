@@ -173,12 +173,15 @@ export const studentProfilesTable = pgTable(
     state: text("state").notNull(),
     exams: text("exams").array().notNull(),
     cuetSubjects: text("cuet_subjects").array().default(sql`'{}'::text[]`).notNull(),
+    /** CUET papers OurMocks doesn't offer yet (e.g. "Psychology"), typed by the student. Counts toward the paper cap. */
+    cuetOtherSubjects: text("cuet_other_subjects").array().default(sql`'{}'::text[]`).notNull(),
     createdAt: created(),
     updatedAt: instant("updated_at").defaultNow().notNull(),
   },
   (t) => [
     check("student_profiles_phone_valid", sql`${t.phone} ~ '^[6-9][0-9]{9}$'`),
     check("student_profiles_exams_valid", sql`cardinality(${t.exams}) > 0 and ${t.exams} <@ array['cuet-ug','iiser-iat','niser-nest','comedk']::text[]`),
+    check("student_profiles_cuet_other_valid", sql`cardinality(${t.cuetOtherSubjects}) <= 5`),
   ],
 );
 
@@ -630,7 +633,10 @@ export const toolSubmissionsTable = pgTable(
     inputs: jsonb("inputs").notNull(),
     userId: uuid("user_id").references(() => usersTable.id),
     email: text("email"),
-    /** "adult" (18+) or "guardian" (a parent or guardian consented); required when email is stored. */
+    /** Name and mobile asked for before a predictor shows results; stored only with consent. */
+    name: text("name"),
+    phone: text("phone"),
+    /** "adult" (18+) or "guardian" (a parent or guardian consented); required when email or phone is stored. */
     consentBasis: text("consent_basis"),
     consentedAt: instant("consented_at"),
     createdAt: created(),
@@ -639,5 +645,8 @@ export const toolSubmissionsTable = pgTable(
     index("tool_submissions_tool_created_idx").on(t.tool, t.createdAt),
     check("tool_submission_consent_valid", sql`${t.consentBasis} is null or ${t.consentBasis} in ('adult','guardian')`),
     check("tool_submission_email_needs_consent", sql`${t.email} is null or ${t.consentedAt} is not null`),
+    check("tool_submission_contact_needs_consent", sql`(${t.phone} is null and ${t.name} is null) or ${t.consentedAt} is not null`),
+    check("tool_submission_phone_valid", sql`${t.phone} is null or ${t.phone} ~ '^[6-9][0-9]{9}$'`),
+    index("tool_submissions_phone_idx").on(t.phone),
   ],
 );

@@ -79,7 +79,8 @@ export default function PrivacyPolicyPage() {
               <dt>Your exams, mobile number and state</dt>
               <dd>
                 When you create an account (or, if you sign in with Google, straight after your first sign-in) we
-                ask which exams you are preparing for, your CUET UG subjects if you chose CUET, a 10-digit mobile
+                ask which exams you are preparing for, your CUET UG subjects if you chose CUET (including any you type
+                under “Other”), a 10-digit mobile
                 number and your state. We do not check the number with an OTP. You can change these at any time on
                 the “Your details” page.
               </dd>
@@ -132,13 +133,16 @@ export default function PrivacyPolicyPage() {
                 the date. Nothing else.
               </dd>
             </div>
-            <div>
+            <div id="tools-data">
               <dt>Predictor and calculator tools</dt>
               <dd>
-                When you use a tool such as a score or college predictor, we may save the numbers and choices you
-                enter (for example your expected score and category) without your name or email, to improve the
-                tools. We save an email address with them only if you ask us to send you something and give consent
-                (as an adult, or with a parent or guardian’s agreement if you are under 18).
+                When you use a tool such as a rank or college predictor, we save the numbers and choices you enter
+                (for example your expected score and category) to improve the tools. The first time you use a JEE or
+                NEET predictor on a device we ask for your name and mobile number, and save them with your inputs
+                only with your consent (as an adult, or with a parent or guardian’s agreement if you are under 18),
+                so we can contact you by call, SMS or WhatsApp about your result and our mock tests. Signed-in
+                students are not asked again. We save an email address only if you ask us to send you something and
+                give the same consent. We do not check the number with an OTP.
               </dd>
             </div>
             <div>
@@ -302,7 +306,7 @@ export default function PrivacyPolicyPage() {
             </div>
             <div>
               <dt>Tool inputs</dt>
-              <dd>Inputs saved without an email are kept for up to 2 years. An email saved with them is deleted once we have sent what you asked for, and within 12 months at most.</dd>
+              <dd>Inputs saved without contact details are kept for up to 2 years. An email saved with them is deleted once we have sent what you asked for, and within 12 months at most. A name and mobile number saved with them are deleted within 12 months, or sooner if you ask.</dd>
             </div>
             <div>
               <dt>Payment records (once payments open)</dt>

@@ -38,6 +38,15 @@ export type Product = {
 export const paymentsEnabled = () =>
   process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
 
+/**
+ * Shown wherever a purchase would be while payments are off. One place to edit: update or remove the
+ * "within a week" promise if the Razorpay launch date moves.
+ */
+export const PAYMENTS_SOON = {
+  short: "Payments open within a week",
+  message: "Payments will be enabled within a week. Join the waitlist and we'll email you the day they open.",
+} as const;
+
 const CYCLE = 2027;
 const cuet = EXAMS["cuet-ug"];
 const CUET_SUBJECTS_PER_PACK = cuet.maxSubjects ?? 5;
@@ -297,7 +306,7 @@ export const formatRupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 export const siteConfig = {
   name: "OurMocks",
   shortDescription:
-    "Discover more paths after Class 12 and explore mock test series for CUET UG, IISER IAT, NEST and COMEDK UGET.",
+    "Discover more paths after Class 12 and explore mock test series for CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK UGET 2027.",
   url: canonicalSiteUrl(process.env.NEXT_PUBLIC_CANONICAL_URL),
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "support@ourmocks.com",
 };

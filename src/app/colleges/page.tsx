@@ -8,8 +8,8 @@ import { siteConfig } from "@/data/catalog";
 import "@/components/guide-page.css";
 
 export const metadata = pageMetadata(
-  "Colleges via CUET, IAT, NEST & COMEDK",
-  "Which institutes admit through CUET UG, IISER IAT, NEST and COMEDK — with official NIRF 2025 ranks, admission routes, programmes and seats.",
+  "Colleges via CUET UG, IAT, NEST & COMEDK 2027",
+  "Which institutes admit through CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK 2027 — with official NIRF 2025 ranks, admission routes, programmes and seats.",
   "/colleges",
 );
 
@@ -29,7 +29,7 @@ export default function CollegesPage() {
             },
             {
               "@type": "ItemList",
-              name: "Institutes admitting through CUET UG, IISER IAT, NISER NEST and COMEDK UGET",
+              name: "Institutes admitting through CUET UG 2027, IISER IAT 2027, NISER NEST 2027 and COMEDK UGET 2027",
               url: `${siteConfig.url}/colleges`,
               dateModified: COLLEGES_CHECKED_ON,
               numberOfItems: collegesData.length,
@@ -79,6 +79,16 @@ export default function CollegesPage() {
         </div>
       </section>
       <div className="page-shell">
+        <section className="exam-cta-band" aria-labelledby="cuet-unis-link-title">
+          <div>
+            <span className="badge-lime">CUET UG</span>
+            <h2 id="cuet-unis-link-title">Every university that accepts CUET UG 2027</h2>
+            <p>All 244 participating universities from NTA&apos;s official list. Search by name and filter by type.</p>
+          </div>
+          <Link href="/colleges/cuet-ug-universities" className="button-light">
+            Browse the full list <ArrowRight size={16} />
+          </Link>
+        </section>
         <CollegesShowcase />
         <section className="exam-cta-band">
           <div>

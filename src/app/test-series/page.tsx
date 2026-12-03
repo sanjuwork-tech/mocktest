@@ -2,21 +2,21 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, BookOpenCheck, Focus, Route } from "lucide-react";
 import { pageMetadata } from "@/lib/page-metadata";
 import { CatalogGrid } from "@/components/catalog-grid";
-import { paymentsEnabled, products, siteConfig } from "@/data/catalog";
+import { PAYMENTS_SOON, paymentsEnabled, products, siteConfig } from "@/data/catalog";
 import { JsonLd } from "@/components/json-ld";
 import { WaitlistForm } from "@/components/waitlist-form";
 import "./test-series.css";
 
 export const metadata = pageMetadata(
-  "Mock test series for CUET, IAT, NEST & COMEDK",
+  "Mock test series for CUET UG, IAT, NEST & COMEDK 2027",
   "Full-length mock test series for CUET UG, IISER IAT, NEST and COMEDK UGET for 2027: test counts, what you get, planned prices and a free Test 1 for every exam we cover.",
   "/test-series",
   [
     "mock test series 2027",
-    "CUET UG mock tests",
-    "IISER IAT test series",
-    "NEST mock tests",
-    "COMEDK practice tests",
+    "CUET UG 2027 mock tests",
+    "IISER IAT 2027 test series",
+    "NEST 2027 mock tests",
+    "COMEDK 2027 practice tests",
   ],
 );
 export default function TestSeriesPage() {
@@ -29,7 +29,7 @@ export default function TestSeriesPage() {
           "@type": "ItemList",
           name: "OurMocks Test Series",
           description:
-            "Explore mock test series for CUET UG, IISER IAT, NEST and COMEDK UGET.",
+            "Explore mock test series for CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK UGET 2027.",
           numberOfItems: products.length,
           itemListElement: products.map((product, index) => ({
             "@type": "ListItem",
@@ -49,7 +49,7 @@ export default function TestSeriesPage() {
         <p className="hero-copy">
           A future in science. A university that feels right. An engineering
           branch you can&apos;t stop thinking about. Explore our mock test series for
-          CUET UG, IISER IAT, NEST and COMEDK UGET.
+          CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK UGET 2027.
         </p>
         <div className="hero-actions">
           <a href="#mock-series" className="button-primary">
@@ -94,12 +94,12 @@ export default function TestSeriesPage() {
           </div>
         </div>
         <div className="pricing-note">
-          <strong>2027 admission cycle · {open ? "Enrolment open" : "Enrolment opens soon"}</strong>
+          <strong>2027 admission cycle · {open ? "Enrolment open" : PAYMENTS_SOON.short}</strong>
           <p>
             Every series is made of full-length mocks on its exam&apos;s official
             pattern and marking, taken on an NTA-style test screen, with worked
             solutions and analysis of time, sections, topics and difficulty after
-            each test. {open ? "" : "Paid enrolment has not opened yet: prices shown are planned, and access details are confirmed when enrolment opens."}
+            each test. {open ? "" : `${PAYMENTS_SOON.message} Prices shown are planned. Test 1 is free now with an account.`}
           </p>
         </div>
         <div className="ts-free-banner">

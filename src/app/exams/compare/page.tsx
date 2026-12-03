@@ -196,7 +196,7 @@ export default function CompareExamsPage() {
         </nav>
         <p className="eyebrow">Beyond JEE and NEET</p>
         <h1 className="xc-title">
-          CUET UG vs IISER IAT <em>vs NEST vs COMEDK</em>
+          CUET UG 2027 vs IISER IAT <em>vs NEST vs COMEDK</em>
         </h1>
         <p className="gp-answer">
           CUET UG opens undergraduate courses at central and other universities, one 50-question paper per subject.

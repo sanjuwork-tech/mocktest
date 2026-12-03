@@ -106,14 +106,14 @@ export const NOTES_FAQS = [
 const price = `₹${NOTES_PRICE}`;
 export const hubMeta = {
   title: `Affordable Exam Notes: ${price} Per Subject`,
-  description: `All resources in one place: low-budget subject notes for CUET UG, IISER IAT, NISER NEST and COMEDK, ${price} each. Cheap but worth it. Opening soon.`,
+  description: `All resources in one place: low-budget subject notes for CUET UG, IISER IAT, NISER NEST, COMEDK 2027, ${price} each. Cheap but worth it. Opening soon.`,
 };
 export const examMeta = (exam: ExamSlug) => ({
-  title: `${NOTES_EXAM_NAMES[exam]} Notes: ${price} Per Subject`,
-  description: `Affordable ${NOTES_EXAM_NAMES[exam]} notes for ${EXAMS[exam].subjects.length} subjects, ${price} each, written to the official syllabus. Opening soon: get notified.`,
+  title: `${NOTES_EXAM_NAMES[exam]} 2027 Notes: ${price} Per Subject`,
+  description: `Affordable ${NOTES_EXAM_NAMES[exam]} 2027 notes for ${EXAMS[exam].subjects.length} subjects, ${price} each, written to the official syllabus. Opening soon: get notified.`,
 });
 export const subjectMeta = (note: Note) => ({
-  title: `${note.examName} ${note.subjectName} Notes: ${price}`,
+  title: `${note.examName} 2027 ${note.subjectName} Notes: ${price}`,
   description: `${note.examName} ${note.subjectName} notes at ${price}, written to the official syllabus. A low-budget revision aid, opening soon: get notified.`,
 });
 

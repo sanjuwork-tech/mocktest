@@ -3,6 +3,7 @@ import { siteConfig, products } from "@/data/catalog";
 import { exams } from "@/data/exams";
 import { blogPosts } from "@/data/blog";
 import { COLLEGES_CHECKED_ON } from "@/data/colleges";
+import { CUET_UNIVERSITIES_SOURCE } from "@/data/cuet-universities";
 import { syllabi } from "@/data/syllabus";
 import { notes } from "@/data/notes";
 import { EXAM_SLUGS } from "@/lib/exams/catalog";
@@ -42,6 +43,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/exams/eligibility", SITE_CONTENT_UPDATED, 0.8),
     page("/exams/after-class-12", JOURNEY_UPDATED, 0.8),
     page("/colleges", COLLEGES_CHECKED_ON, 0.8),
+    page("/colleges/cuet-ug-universities", CUET_UNIVERSITIES_SOURCE.checkedOn, 0.8),
     page("/blog", blogUpdated, 0.8),
     page("/test-series", SITE_CONTENT_UPDATED, 0.7),
     page("/notes", NOTES_UPDATED, 0.7),

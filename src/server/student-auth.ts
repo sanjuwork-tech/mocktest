@@ -20,6 +20,27 @@ export function googleLoginEnabled() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 }
 
+/**
+ * The public origin for OAuth redirects. Behind a reverse proxy (Kuberns, any container host) the app may see an
+ * internal http host, which Google would reject as a redirect URI mismatch. Prefer the proxy's forwarded host and
+ * protocol, then upgrade to APP_ORIGIN when it names the same host.
+ */
+export function publicOrigin(request: { headers: Headers; nextUrl: { origin: string } }) {
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  let origin = request.nextUrl.origin;
+  if (forwardedHost && /^[a-z0-9.-]+(:\d+)?$/i.test(forwardedHost)) {
+    origin = `${forwardedProto === "http" ? "http" : "https"}://${forwardedHost}`;
+  }
+  try {
+    const configured = process.env.APP_ORIGIN ? new URL(process.env.APP_ORIGIN) : null;
+    if (configured && configured.host === new URL(origin).host) return configured.origin;
+  } catch {
+    // An invalid APP_ORIGIN is ignored; the request origin still works.
+  }
+  return origin;
+}
+
 export function getGoogleOAuthUrl(origin: string, state: string) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const redirectUri = `${origin}/api/auth/google/callback`;

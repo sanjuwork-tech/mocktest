@@ -104,8 +104,8 @@ export const EXAMS: Record<ExamSlug, ExamDefinition> = {
   },
 };
 
-/** CUET subjects whose series differs from the exam's planned count. */
-const PLANNED_TESTS_BY_SUBJECT: Partial<Record<SubjectId, number>> = { accountancy: 16 };
+/** CUET subjects whose series differs from the exam's planned count. Accountancy has a 16th paper, kept unpublished so every subject is 15. */
+const PLANNED_TESTS_BY_SUBJECT: Partial<Record<SubjectId, number>> = {};
 
 export function plannedTestsFor(exam: ExamSlug, subject?: string | null) {
   const own = EXAMS[exam].paperPerSubject && subject ? PLANNED_TESTS_BY_SUBJECT[subject as SubjectId] : undefined;

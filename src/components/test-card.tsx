@@ -5,6 +5,7 @@ import {
   bundleSaving,
   formatRupees,
   freeTestHref,
+  PAYMENTS_SOON,
   paymentsEnabled,
 } from "@/data/catalog";
 import "./test-card.css";
@@ -68,7 +69,7 @@ export function TestCard({ product }: { product: Product }) {
       <p className="mock-availability">
         {open
           ? "Access details are shown before you pay."
-          : "Enrolment opens soon. Price and access details are confirmed when enrolment opens."}
+          : PAYMENTS_SOON.message}
       </p>
       <Link href={freeTestHref(product)} className="button-primary">
         Take free Test 1 <ArrowRight size={16} aria-hidden="true" />

@@ -2,7 +2,7 @@
  * Shared by every OurMocks predictor tool (JEE Main, NEET, …): what a tool may send to
  * POST /api/tools/submissions, and a tiny browser helper that sends it.
  *
- * Inputs are stored without identity. An email is stored only with a consent basis
+ * Inputs are stored without identity. A name, mobile or email is stored only with a consent basis
  * ("adult": the student is 18 or older; "guardian": a parent or guardian agrees).
  */
 
@@ -14,6 +14,10 @@ export type ToolSubmission = {
   /** The inputs the student entered: at most 20 flat keys, small values, no names or contact details. */
   inputs: Record<string, SubmissionValue>;
   email?: string;
+  /** Name and mobile from the predictor contact step; need consentBasis and contactConsent. */
+  name?: string;
+  phone?: string;
+  contactConsent?: true;
   consentBasis?: "adult" | "guardian";
 };
 

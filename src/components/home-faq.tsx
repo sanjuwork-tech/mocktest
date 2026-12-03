@@ -14,7 +14,7 @@ function pace(exam: ExamSlug) {
 export const HOME_FAQS = [
   {
     q: "Which exams can I practise, and is anything free?",
-    a: `CUET UG, IISER IAT, NISER NEST and COMEDK UGET, each on its official pattern and marking. Test 1 is free for every exam we cover. ${liveStatus()}`,
+    a: `CUET UG 2027, IISER IAT 2027, NISER NEST 2027 and COMEDK UGET 2027, each on its official pattern and marking. Test 1 is free for every exam we cover. ${liveStatus()}`,
   },
   {
     q: "What analysis do I get after an OurMocks test?",

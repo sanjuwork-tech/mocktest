@@ -9,7 +9,7 @@ import { PenCircle, PenMark } from "./results/pen";
 import { api, type Catalog } from "./api";
 import { StudentShell } from "./shell";
 import { NotifyButton } from "./notify-button";
-import { paymentsEnabled } from "@/data/catalog";
+import { PAYMENTS_SOON, paymentsEnabled } from "@/data/catalog";
 import { Figure, HeatTable, Waterfall } from "./results/charts";
 import { fmt, fmtMin, plural } from "./results/format";
 import { TimeTab } from "./results/time-tab";
@@ -389,12 +389,15 @@ function Summary({ a, data, catalog, show }: TabProps & { data: ResultData; cata
             ) : (
               // Enrolment isn't open yet, so the useful step is a one-tap waitlist signup, not a page you can't pay on.
               catalog && (
+                <>
+                  <p className="student-muted result-payments-note">{PAYMENTS_SOON.message}</p>
                 <NotifyButton
                   exam={exam.slug}
                   email={catalog.student.email}
                   source="result"
-                  label={`Notify me when Tests 2–${plannedTestsFor(exam.slug, data.test.subject)} open`}
+                  label={`Join the waitlist for Tests 2–${plannedTestsFor(exam.slug, data.test.subject)}`}
                 />
+                </>
               )
             ))}
           {otherFree.slice(0, 3).map((t) => (

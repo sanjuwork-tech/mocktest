@@ -6,6 +6,7 @@ import { useId, useState } from "react";
 import { CANDIDATE_CATEGORIES, CATEGORY_LABELS } from "@/lib/predictors/neet";
 import "./neet-predictor.css";
 import { submitToolInputs, type ToolSubmission } from "@/lib/predictors/submissions";
+import { PredictorContactFields, usePredictorContact } from "@/components/predictor-contact";
 
 type Mode = "rank" | "college";
 type Initial = { marks?: string; air?: string; category?: string; pwd?: boolean; course?: string };
@@ -14,7 +15,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Small GET form: the server page reads the query string and renders the result, so it also works without
- * JavaScript. With JavaScript we first record the inputs (no name) via the submissions API.
+ * JavaScript. With JavaScript we first record the inputs via the submissions API; first-time visitors also give
+ * their name and mobile once (see usePredictorContact).
  */
 export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?: Initial }) {
   const router = useRouter();
@@ -24,6 +26,7 @@ export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState<"" | "adult" | "guardian">("");
   const [saved, setSaved] = useState("");
+  const contact = usePredictorContact();
   const action = mode === "rank" ? "/tools/neet-rank-predictor" : "/tools/neet-college-predictor";
   const tool = mode === "rank" ? "neet-rank-predictor" : "neet-college-predictor";
 
@@ -64,6 +67,11 @@ export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?
       setError("To save your email, choose who is agreeing: you (18 or older) or your parent or guardian.");
       return;
     }
+    const problem = contact.validate();
+    if (problem) {
+      setError(problem);
+      return;
+    }
     setError("");
     setBusy(true);
     const payload: ToolSubmission = { tool, inputs };
@@ -71,12 +79,24 @@ export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?
       payload.email = trimmed.toLowerCase();
       payload.consentBasis = consent;
     }
-    // Recording inputs never blocks the estimate: show the result now and confirm the save when it lands.
     setSaved("");
-    void submitToolInputs(payload, { keepalive: true }).then((result) => {
-      if (result.ok && payload.email) setSaved("Saved for NEET updates. You can ask us to delete it at any time.");
-    });
-    setBusy(false);
+    if (contact.needed) {
+      // The contact details must be saved before the result shows.
+      const result = await submitToolInputs({ ...payload, ...contact.fields() });
+      setBusy(false);
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      contact.saved();
+      if (payload.email) setSaved("Saved for NEET updates. You can ask us to delete it at any time.");
+    } else {
+      // Recording inputs never blocks the estimate: show the result now and confirm the save when it lands.
+      void submitToolInputs(payload, { keepalive: true }).then((result) => {
+        if (result.ok && payload.email) setSaved("Saved for NEET updates. You can ask us to delete it at any time.");
+      });
+      setBusy(false);
+    }
     router.push(`${action}?${query.toString()}#result`, { scroll: false });
     document.getElementById("result")?.focus();
   }
@@ -143,6 +163,8 @@ export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?
         </>
       )}
 
+      <PredictorContactFields contact={contact} />
+
       <details className="neetp-email">
         <summary>Save my email for NEET updates (optional)</summary>
         <label className="neetp-field">
@@ -185,7 +207,7 @@ export function NeetPredictorForm({ mode, initial = {} }: { mode: Mode; initial?
       <button type="submit" className="button-primary neetp-submit" disabled={busy}>
         {busy ? "Working…" : mode === "rank" ? "Estimate my rank" : "Show colleges"}
       </button>
-      <p className="neetp-small">We keep your inputs, without your name, to improve these tools.</p>
+      <p className="neetp-small">We keep your inputs to improve these tools.</p>
       {saved && (
         <p className="neetp-small" role="status">
           {saved}

@@ -55,8 +55,8 @@ export function SiteFooter() {
           <div>
             <Logo />
             <p className="sf-about">
-              Full-length mock tests and plain-English exam guides for Class 12 students taking CUET UG, IISER IAT,
-              NISER NEST and COMEDK UGET.
+              Full-length mock tests and plain-English exam guides for Class 12 students preparing for CUET UG 2027, IISER IAT 2027,
+              NISER NEST 2027 and COMEDK UGET 2027.
             </p>
           </div>
           {COLUMNS.map((column) => (

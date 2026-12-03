@@ -44,8 +44,10 @@ export function StudentAuthForm({ guestEnabled = false, googleEnabled = false }:
     event.preventDefault();
     // Checkbox groups can't use the browser's "required"; catch the two easy misses before a round trip.
     if (mode === "register" && profile.exams.length === 0) return setError("Choose at least one exam you're preparing for.");
-    if (mode === "register" && profile.exams.includes("cuet-ug") && profile.cuetSubjects.length === 0)
+    if (mode === "register" && profile.exams.includes("cuet-ug") && profile.cuetSubjects.length + profile.cuetOtherSubjects.length === 0)
       return setError(`Choose your CUET subjects (up to ${MAX_CUET_SUBJECTS}).`);
+    if (mode === "register" && profile.cuetSubjects.length + profile.cuetOtherSubjects.length > MAX_CUET_SUBJECTS)
+      return setError(`CUET allows up to ${MAX_CUET_SUBJECTS} subjects in total.`);
     setBusy(true);
     setError("");
     try {

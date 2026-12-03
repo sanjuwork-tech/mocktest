@@ -344,18 +344,181 @@ button.student-subject-card strong {
   font-weight: 600;
 }
 
+.submit-inline,
+.palette-backdrop,
+.lbl-short {
+  display: none;
+}
+.question-prompt,
+.answer-options .scientific-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.question-prompt img,
+.answer-options img {
+  max-width: 100%;
+  height: auto;
+}
+/* Wide math, tables or code scroll inside their own box, never the page. */
+.question-prompt,
+.answer-options .scientific-content {
+  overflow-x: auto;
+}
+.question-prompt table,
+.answer-options table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 @media (max-width: 760px) {
   .palette-toggle,
   .palette-close {
     display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
-  /* On phones the palette is a drawer instead of a long list under the question. */
+  .palette-close {
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .submit-inline,
+  .lbl-short {
+    display: inline-flex;
+  }
+  .lbl-long {
+    display: none;
+  }
+  /* Room for the fixed action bar so it never covers the last option. */
+  .exam {
+    padding-bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+  /* Timer, save state and the palette button stay together at the top. */
+  .exam-bar {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    padding: 8px 0;
+    margin-bottom: 10px;
+  }
+  .exam-bar-title {
+    flex: 1 1 100%;
+    grid-auto-flow: column;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .exam-bar-title strong {
+    min-width: 0;
+  }
+  .save-state {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .exam-bar .test-clock {
+    margin-right: auto;
+    padding: 8px 12px;
+    max-width: none;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .exam-bar .test-clock strong {
+    font-size: 20px;
+  }
+  .exam-bar .test-clock span {
+    width: auto;
+  }
+  .exam-bar .palette-toggle {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  /* Section tabs: one strip that scrolls sideways inside itself. */
+  .exam-sections {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
+  }
+  .exam-sections button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  .exam .question-panel {
+    padding: 16px;
+  }
+  .exam .answer-options label {
+    padding: 12px;
+    gap: 10px;
+    min-height: 48px;
+  }
+  /* Bottom bar: Previous + Save & Next, then Mark / Clear / Submit. */
+  .exam-actions {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 45;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: white;
+    border-top: 1px solid #d7ddeb;
+    box-shadow: 0 -6px 20px rgb(7 26 77 / 0.1);
+  }
+  .exam-actions > * {
+    flex: none;
+    min-height: 44px;
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 14px;
+    justify-content: center;
+  }
+  .exam-actions > .button-primary {
+    grid-column: 3 / -1;
+    grid-row: 1;
+  }
+  .exam-actions > .student-text-button {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    border: 1px solid #cbd7ef;
+    border-radius: 999px;
+  }
+  .exam-actions > .mark-button,
+  .exam-actions > .submit-inline,
+  .exam-actions > .student-secondary:not(.mark-button):not(.submit-inline) {
+    grid-column: span 2;
+    grid-row: 2;
+  }
+  /* On phones the palette is a bottom sheet over a dimmed page. */
+  .palette-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 48;
+    background: rgb(7 26 77 / 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  }
+  .palette-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s ease;
+  }
   .exam-palette {
     position: fixed;
     inset: auto 0 0 0;
     z-index: 50;
-    max-height: 80vh;
+    max-height: 85vh;
+    max-height: 85dvh;
     overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateY(105%);
     /* Hidden (not just moved off-screen) when closed, so keyboard focus can't land on its buttons. */
     visibility: hidden;
@@ -369,39 +532,32 @@ button.student-subject-card strong {
   }
   .exam-palette .student-panel {
     border-radius: 20px 20px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
   }
   .exam-palette .question-palette {
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+    margin: 14px 0;
   }
-  .exam-actions > * {
-    flex: 1 1 100%;
+  .exam-palette .question-palette button {
+    min-height: 44px;
+    min-width: 44px;
   }
-  .exam-bar {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .exam-bar-title {
-    flex-basis: 100%;
-  }
-  .exam-bar .test-clock {
-    margin-right: auto;
+  .exam-palette .exam-legend {
+    margin-bottom: 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 14px;
   }
   .exam-palette .section-heading {
     display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
     margin-bottom: 0;
   }
-  .exam-bar .test-clock {
-    max-width: none;
-    flex-wrap: nowrap;
-  }
-  .exam-bar .test-clock span {
-    width: auto;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .exam-palette {
+  .exam-palette,
+  .palette-backdrop {
     transition: none;
   }
 }

@@ -1,10 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { EXAMS, EXAM_SLUGS, SUBJECT_IDS, SUBJECT_NAMES, type ExamSlug, type SubjectId } from "@/lib/exams/catalog";
-import { MAX_CUET_SUBJECTS, PROFILE_STATES } from "@/lib/student-profile";
+import { MAX_CUET_SUBJECTS, PROFILE_STATES, parseOtherSubjects } from "@/lib/student-profile";
 
-export type ProfileValue = { phone: string; state: string; exams: ExamSlug[]; cuetSubjects: SubjectId[] };
-export const EMPTY_PROFILE: ProfileValue = { phone: "", state: "", exams: [], cuetSubjects: [] };
+export type ProfileValue = {
+  phone: string;
+  state: string;
+  exams: ExamSlug[];
+  cuetSubjects: SubjectId[];
+  cuetOtherSubjects: string[];
+};
+export const EMPTY_PROFILE: ProfileValue = { phone: "", state: "", exams: [], cuetSubjects: [], cuetOtherSubjects: [] };
 
 const toggle = <T,>(list: T[], item: T, on: boolean) => (on ? [...list, item] : list.filter((x) => x !== item));
 
@@ -12,7 +19,11 @@ const toggle = <T,>(list: T[], item: T, on: boolean) => (on ? [...list, item] : 
 export function ProfileFields({ value, onChange }: { value: ProfileValue; onChange: (next: ProfileValue) => void }) {
   const set = (patch: Partial<ProfileValue>) => onChange({ ...value, ...patch });
   const cuet = value.exams.includes("cuet-ug");
-  const full = value.cuetSubjects.length >= MAX_CUET_SUBJECTS;
+  // "Other" keeps the raw text so commas survive typing; the parsed list is what gets saved and counted.
+  const [otherOpen, setOtherOpen] = useState(value.cuetOtherSubjects.length > 0);
+  const [otherText, setOtherText] = useState(value.cuetOtherSubjects.join(", "));
+  const chosen = value.cuetSubjects.length + value.cuetOtherSubjects.length;
+  const full = chosen >= MAX_CUET_SUBJECTS;
 
   return (
     <>
@@ -29,6 +40,7 @@ export function ProfileFields({ value, onChange }: { value: ProfileValue; onChan
                   set({
                     exams: toggle(value.exams, slug, e.target.checked),
                     cuetSubjects: slug === "cuet-ug" && !e.target.checked ? [] : value.cuetSubjects,
+                    cuetOtherSubjects: slug === "cuet-ug" && !e.target.checked ? [] : value.cuetOtherSubjects,
                   })
                 }
               />
@@ -58,9 +70,44 @@ export function ProfileFields({ value, onChange }: { value: ProfileValue; onChan
                 </label>
               );
             })}
+            <label className="profile-chip">
+              <input
+                type="checkbox"
+                name="cuetOther"
+                checked={otherOpen}
+                disabled={!otherOpen && full}
+                onChange={(e) => {
+                  setOtherOpen(e.target.checked);
+                  if (!e.target.checked) {
+                    setOtherText("");
+                    set({ cuetOtherSubjects: [] });
+                  }
+                }}
+              />
+              <span>Other</span>
+            </label>
           </div>
-          <small id="cuet-subjects-count" aria-live="polite">
-            {value.cuetSubjects.length} of up to {MAX_CUET_SUBJECTS} chosen. You can change these later.
+          {otherOpen && (
+            <label className="profile-other">
+              Other CUET subjects
+              <input
+                type="text"
+                value={otherText}
+                maxLength={200}
+                placeholder="e.g. Psychology, Sanskrit"
+                aria-describedby="cuet-other-help"
+                onChange={(e) => {
+                  setOtherText(e.target.value);
+                  set({ cuetOtherSubjects: parseOtherSubjects(e.target.value) });
+                }}
+              />
+              <small id="cuet-other-help">Separate subjects with commas. Each one counts toward the {MAX_CUET_SUBJECTS}.</small>
+            </label>
+          )}
+          <small id="cuet-subjects-count" aria-live="polite" className={chosen > MAX_CUET_SUBJECTS ? "profile-over" : undefined}>
+            {chosen > MAX_CUET_SUBJECTS
+              ? `${chosen} chosen. CUET allows up to ${MAX_CUET_SUBJECTS}: remove ${chosen - MAX_CUET_SUBJECTS}.`
+              : `${chosen} of up to ${MAX_CUET_SUBJECTS} chosen. You can change these later.`}
           </small>
         </fieldset>
       )}

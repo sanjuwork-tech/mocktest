@@ -3,8 +3,8 @@
 import { z } from "zod";
 
 /** Bump when the privacy policy or terms change in substance; every sign-up records the version it agreed to. */
-export const POLICY_VERSION = "2026-12-02";
-export const POLICY_EFFECTIVE = "2 December 2026";
+export const POLICY_VERSION = "2026-12-03";
+export const POLICY_EFFECTIVE = "3 December 2026";
 
 /**
  * Official sources, checked 2026-11-05.

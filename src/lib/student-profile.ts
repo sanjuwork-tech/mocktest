@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { EXAMS, EXAM_SLUGS, SUBJECT_IDS, type ExamSlug, type SubjectId } from "./exams/catalog.ts";
 import { STATES } from "./predictors/jee.ts";
+import { normalizeIndianMobile } from "./phone.ts";
 
 /**
  * What a student tells us at sign-up, beyond name and email: the exams they're preparing for, their CUET
@@ -11,11 +12,21 @@ import { STATES } from "./predictors/jee.ts";
 export const MAX_CUET_SUBJECTS = EXAMS["cuet-ug"].maxSubjects ?? 5;
 export const PROFILE_STATES = STATES;
 
-/** Accepts "98765 43210", "+91 9876543210" or "09876543210"; returns the 10-digit mobile number. */
-export function normalizeIndianMobile(raw: string): string | null {
-  const digits = raw.replace(/[\s\-()]/g, "").replace(/^(\+91|0091|91(?=\d{10}$)|0(?=\d{10}$))/, "");
-  return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+/** Splits "Psychology, Sanskrit" into clean, de-duplicated paper names (the form's "Other" box). */
+export function parseOtherSubjects(raw: string): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of raw.split(/[,;\n]/)) {
+    const name = part.replace(/\s+/g, " ").trim();
+    if (name && !seen.has(name.toLowerCase())) {
+      seen.add(name.toLowerCase());
+      out.push(name);
+    }
+  }
+  return out;
 }
+
+export { normalizeIndianMobile };
 
 export const profileSchema = z
   .object({
@@ -38,14 +49,40 @@ export const profileSchema = z
       .max(MAX_CUET_SUBJECTS, `Choose up to ${MAX_CUET_SUBJECTS} CUET subjects.`)
       .default([])
       .transform((list) => SUBJECT_IDS.filter((id) => list.includes(id))),
+    /** CUET papers we don't offer yet, typed under "Other". */
+    cuetOtherSubjects: z
+      .array(
+        z
+          .string()
+          .trim()
+          .min(2, "Each other subject needs at least 2 letters.")
+          .max(40, "Keep each other subject under 40 characters.")
+          .regex(/^[\p{L}][\p{L}\p{M} .&()'-]*$/u, "Use letters only for other subjects, separated by commas."),
+      )
+      .max(MAX_CUET_SUBJECTS, `Choose up to ${MAX_CUET_SUBJECTS} CUET subjects.`)
+      .default([])
+      .transform((list) => parseOtherSubjects(list.join(","))),
   })
   .superRefine((value, ctx) => {
-    if (value.exams.includes("cuet-ug") && value.cuetSubjects.length === 0) {
+    if (!value.exams.includes("cuet-ug")) return;
+    const total = value.cuetSubjects.length + value.cuetOtherSubjects.length;
+    if (total === 0) {
       ctx.addIssue({ code: "custom", path: ["cuetSubjects"], message: "Choose your CUET subjects (up to " + MAX_CUET_SUBJECTS + ")." });
+    } else if (total > MAX_CUET_SUBJECTS) {
+      ctx.addIssue({ code: "custom", path: ["cuetOtherSubjects"], message: `CUET allows up to ${MAX_CUET_SUBJECTS} subjects in total, including other subjects.` });
     }
   })
   // CUET subjects only mean something when CUET is chosen.
-  .transform((value) => ({ ...value, cuetSubjects: value.exams.includes("cuet-ug") ? value.cuetSubjects : [] }));
+  .transform((value) => {
+    const cuet = value.exams.includes("cuet-ug");
+    return { ...value, cuetSubjects: cuet ? value.cuetSubjects : [], cuetOtherSubjects: cuet ? value.cuetOtherSubjects : [] };
+  });
 
-export type StudentProfile = { phone: string; state: string; exams: ExamSlug[]; cuetSubjects: SubjectId[] };
+export type StudentProfile = {
+  phone: string;
+  state: string;
+  exams: ExamSlug[];
+  cuetSubjects: SubjectId[];
+  cuetOtherSubjects: string[];
+};
 export type ProfileInput = z.input<typeof profileSchema>;

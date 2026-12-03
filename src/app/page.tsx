@@ -8,7 +8,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeExamPreview } from "@/components/home-exam-preview";
 import { exams } from "@/data/exams";
-import { freeTestHref, paymentsEnabled, products } from "@/data/catalog";
+import { PAYMENTS_SOON, freeTestHref, paymentsEnabled, products } from "@/data/catalog";
 import { PREDICTORS } from "@/data/tools";
 import "./home.css";
 
@@ -17,7 +17,7 @@ export const dynamic = "force-static";
 export const metadata = {
   ...pageMetadata(
     "Exams After Class 12 Beyond JEE & NEET",
-    "Free Test 1 mock tests for CUET UG, IISER IAT, NEST and COMEDK with time-per-question analysis, plus exam guides, eligibility and colleges.",
+    "Free Test 1 mock tests for CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK 2027 with time-per-question analysis, plus exam guides, eligibility and colleges.",
     "/",
   ),
   title: { absolute: "OurMocks: Exams After Class 12 Beyond JEE & NEET" },
@@ -33,7 +33,7 @@ export default function HomePage() {
             Full-length mock tests for the exams <em>beyond JEE and NEET.</em>
           </h1>
           <p className="hero-copy">
-            Practise CUET UG, IISER IAT, NISER NEST and COMEDK UGET on the official pattern and marking, with plain-English
+            Practise for CUET UG 2027, IISER IAT 2027, NISER NEST 2027 and COMEDK UGET 2027 on the official pattern and marking, with plain-English
             guides. Every test ends with a question-by-question look at where your time and marks went. Test 1 is free
             for every exam.
           </p>
@@ -109,7 +109,7 @@ export default function HomePage() {
           <Link href="/test-series" className="text-link">
             test series page
           </Link>
-          . {paymentsEnabled() ? "Enrolment is open" : "Enrolment opens soon"}; Free Test 1 needs no payment.
+          . {paymentsEnabled() ? "Enrolment is open" : PAYMENTS_SOON.short}; Free Test 1 needs only a free account.
         </p>
       </section>
 

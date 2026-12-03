@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { MAX_CUET_SUBJECTS, normalizeIndianMobile, profileSchema } from "../src/lib/student-profile.ts";
+import { MAX_CUET_SUBJECTS, normalizeIndianMobile, parseOtherSubjects, profileSchema } from "../src/lib/student-profile.ts";
 
 const base = { phone: "98765 43210", state: "Karnataka", exams: ["comedk"], cuetSubjects: [] };
 
@@ -29,5 +29,20 @@ describe("student profile", () => {
     assert.equal(profileSchema.safeParse({ ...base, exams: [] }).success, false);
     assert.equal(profileSchema.safeParse({ ...base, exams: ["jee-main"] }).success, false);
     assert.equal(profileSchema.safeParse({ ...base, state: "Atlantis" }).success, false);
+  });
+
+  it("accepts other CUET subjects, counts them toward the cap and drops them without CUET", () => {
+    assert.deepEqual(parseOtherSubjects(" Psychology,  sanskrit ; psychology,,"), ["Psychology", "sanskrit"]);
+    const ok = profileSchema.parse({ ...base, exams: ["cuet-ug"], cuetOtherSubjects: ["Psychology"] });
+    assert.deepEqual(ok.cuetOtherSubjects, ["Psychology"]);
+    assert.deepEqual(ok.cuetSubjects, []);
+    const four = ["english", "physics", "chemistry", "mathematics"].slice(0, MAX_CUET_SUBJECTS - 1);
+    assert.equal(profileSchema.safeParse({ ...base, exams: ["cuet-ug"], cuetSubjects: four, cuetOtherSubjects: ["Psychology"] }).success, true);
+    assert.equal(
+      profileSchema.safeParse({ ...base, exams: ["cuet-ug"], cuetSubjects: four, cuetOtherSubjects: ["Psychology", "Sanskrit"] }).success,
+      false,
+    );
+    assert.equal(profileSchema.safeParse({ ...base, exams: ["cuet-ug"], cuetOtherSubjects: ["<script>"] }).success, false);
+    assert.deepEqual(profileSchema.parse({ ...base, cuetOtherSubjects: ["Psychology"] }).cuetOtherSubjects, []);
   });
 });

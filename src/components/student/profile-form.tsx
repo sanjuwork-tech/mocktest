@@ -37,8 +37,10 @@ export function ProfileForm() {
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
     if (profile.exams.length === 0) return setError("Choose at least one exam you're preparing for.");
-    if (profile.exams.includes("cuet-ug") && profile.cuetSubjects.length === 0)
+    if (profile.exams.includes("cuet-ug") && profile.cuetSubjects.length + profile.cuetOtherSubjects.length === 0)
       return setError(`Choose your CUET subjects (up to ${MAX_CUET_SUBJECTS}).`);
+    if (profile.cuetSubjects.length + profile.cuetOtherSubjects.length > MAX_CUET_SUBJECTS)
+      return setError(`CUET allows up to ${MAX_CUET_SUBJECTS} subjects in total.`);
     setBusy(true);
     setError("");
     try {

@@ -14,7 +14,7 @@ import {
 import { api, type Catalog, type CatalogTest } from "./api";
 import { StudentShell } from "./shell";
 import { NotifyButton } from "./notify-button";
-import { paymentsEnabled } from "@/data/catalog";
+import { PAYMENTS_SOON, paymentsEnabled } from "@/data/catalog";
 
 export function StudentDashboard() {
   return (
@@ -225,10 +225,10 @@ function TestList({
         <div className="notify-row">
           <p className="student-muted">
             Locked tests are part of the {EXAMS[exam].shortName} series. Test 1 is always free.
-            {!paymentsEnabled() && " Enrolment hasn't opened yet."}
+            {!paymentsEnabled() && ` ${PAYMENTS_SOON.message}`}
           </p>
           {!paymentsEnabled() && (
-            <NotifyButton exam={exam} email={email} source="dashboard" label="Notify me when enrolment opens" className="student-secondary" />
+            <NotifyButton exam={exam} email={email} source="dashboard" label="Join the waitlist" className="student-secondary" />
           )}
       <ol className="test-list">
         {Array.from({ length: planned }, (_, i) => i + 1).map((n) => {

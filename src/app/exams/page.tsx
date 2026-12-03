@@ -38,7 +38,7 @@ export default function ExamsPage() {
           "@graph": [
             {
               "@type": "CollectionPage",
-              name: "Exam guides: CUET UG, IISER IAT, NISER NEST, COMEDK UGET",
+              name: "Exam guides: CUET UG 2027, IISER IAT 2027, NISER NEST 2027, COMEDK UGET 2027",
               url: `${siteConfig.url}/exams`,
               dateModified: lastReviewed,
               breadcrumb: { "@id": `${siteConfig.url}/exams#breadcrumb` },

@@ -75,7 +75,7 @@ const FAQS = [
 
 export const metadata = pageMetadata(
   "Exams After Class 12 Other Than JEE and NEET",
-  "Exams after Class 12 besides JEE and NEET: CUET UG for central universities, IAT and NEST for research science, COMEDK for Karnataka engineering.",
+  "Exams after Class 12 besides JEE and NEET: CUET UG 2027 for central universities, IAT 2027 and NEST 2027 for research science, COMEDK 2027 for Karnataka engineering.",
   PATH,
 );
 
@@ -91,7 +91,7 @@ export default function AfterClass12GuidePage() {
               "@id": `${URL_}#article`,
               headline: "Exams after Class 12 other than JEE and NEET",
               description:
-                "Which entrance exams to take after Class 12 besides JEE and NEET, by stream: CUET UG, IISER IAT, NISER NEST and COMEDK UGET, with a five-step plan and official sources.",
+                "Which entrance exams to take after Class 12 besides JEE and NEET, by stream: CUET UG 2027, IISER IAT 2027, NISER NEST 2027 and COMEDK UGET 2027, with a five-step plan and official sources.",
               url: URL_,
               datePublished: PUBLISHED,
               dateModified: UPDATED,

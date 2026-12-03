@@ -18,7 +18,7 @@ export const metadata = pageMetadata(
 const GROUPS = [
   {
     id: "tools-four-exams",
-    title: "For CUET UG, IISER IAT, NISER NEST and COMEDK",
+    title: "For CUET UG 2027, IISER IAT 2027, NISER NEST 2027 and COMEDK 2027",
     tools: [
       {
         href: "/tools/score-calculator",

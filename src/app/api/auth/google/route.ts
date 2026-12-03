@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
-import { getGoogleOAuthUrl, OAUTH_STATE_COOKIE } from "@/server/student-auth";
+import { getGoogleOAuthUrl, OAUTH_STATE_COOKIE, publicOrigin } from "@/server/student-auth";
 
 export async function GET(request: NextRequest) {
-  const origin = request.nextUrl.origin;
+  const origin = publicOrigin(request);
   const state = randomBytes(24).toString("base64url");
 
   let authUrl: string;

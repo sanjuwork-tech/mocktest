@@ -1516,3 +1516,11 @@
   background: #edf2ff;
   color: var(--navy);
 }
+
+.profile-fieldset small.profile-over {
+  color: #b42318;
+  font-weight: 600;
+}
+.student-login-card .profile-other {
+  margin-top: 4px;
+}

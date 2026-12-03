@@ -16,6 +16,7 @@ export async function getProfile(userId: string): Promise<StudentProfile | null>
       state: studentProfilesTable.state,
       exams: studentProfilesTable.exams,
       cuetSubjects: studentProfilesTable.cuetSubjects,
+      cuetOtherSubjects: studentProfilesTable.cuetOtherSubjects,
     })
     .from(studentProfilesTable)
     .where(eq(studentProfilesTable.userId, userId))
@@ -25,7 +26,13 @@ export async function getProfile(userId: string): Promise<StudentProfile | null>
 
 /** Insert or replace the student's profile inside the caller's transaction. */
 export async function saveProfile(tx: Tx | Db, userId: string, profile: StudentProfile) {
-  const values = { phone: profile.phone, state: profile.state, exams: profile.exams, cuetSubjects: profile.cuetSubjects };
+  const values = {
+    phone: profile.phone,
+    state: profile.state,
+    exams: profile.exams,
+    cuetSubjects: profile.cuetSubjects,
+    cuetOtherSubjects: profile.cuetOtherSubjects,
+  };
   await tx
     .insert(studentProfilesTable)
     .values({ userId, ...values })

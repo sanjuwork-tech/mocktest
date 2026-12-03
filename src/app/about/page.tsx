@@ -31,7 +31,7 @@ export default function AboutPage() {
           <p>
             Help students understand entrance exams after Class 12, the
             opportunities they open, and the steps needed to apply. We begin
-            with CUET UG, IISER IAT, NEST and COMEDK UGET.
+            with CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK UGET 2027.
           </p>
         </section>
         <section>
@@ -48,7 +48,7 @@ export default function AboutPage() {
         <section>
           <h2>What you can use today</h2>
           <p>
-            Exam guides for CUET UG, IISER IAT, NEST and COMEDK UGET with official patterns, eligibility, syllabus,
+            Exam guides for CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK UGET 2027 with official patterns, eligibility, syllabus,
             past papers and a score calculator; and free full-length CUET UG mock tests with a section and topic
             report. Paid test series are not yet open for enrolment.
           </p>

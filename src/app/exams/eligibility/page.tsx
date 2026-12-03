@@ -11,7 +11,7 @@ import "./eligibility.css";
 
 export const metadata = pageMetadata(
   "Eligibility for CUET, IAT, NEST & COMEDK 2027",
-  "Class 12 marks, subjects, passing year and age rules for CUET UG, IISER IAT, NEST and COMEDK UGET, from the official 2026 bulletins.",
+  "Class 12 marks, subjects, passing year and age rules for CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK UGET 2027, from the official 2026 bulletins.",
   "/exams/eligibility",
   [
     "CUET eligibility criteria 2026",
@@ -107,7 +107,7 @@ export default function EligibilityGuidePage() {
               "@type": "WebPage",
               "@id": `${url}#webpage`,
               url,
-              name: "Entrance exam eligibility criteria: CUET UG, IISER IAT, NEST and COMEDK",
+              name: "Entrance exam eligibility criteria: CUET UG 2027, IISER IAT 2027, NEST 2027 and COMEDK 2027",
               description: "Class 12 percentage, subjects, passing year and age rules from the official 2026 bulletins.",
               inLanguage: "en-IN",
               dateModified: checkedOn,
