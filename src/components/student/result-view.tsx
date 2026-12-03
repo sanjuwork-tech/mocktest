@@ -8,6 +8,8 @@ import { OUTCOME_LABEL, type AttemptAnalysis, type InsightTab } from "@/lib/anal
 import { PenCircle, PenMark } from "./results/pen";
 import { api, type Catalog } from "./api";
 import { StudentShell } from "./shell";
+import { NotifyButton } from "./notify-button";
+import { paymentsEnabled } from "@/data/catalog";
 import { Figure, HeatTable, Waterfall } from "./results/charts";
 import { fmt, fmtMin, plural } from "./results/format";
 import { TimeTab } from "./results/time-tab";
@@ -379,11 +381,22 @@ function Summary({ a, data, catalog, show }: TabProps & { data: ResultData; cata
               Take Test {nextTest.testNumber} <ArrowRight size={17} aria-hidden="true" />
             </Link>
           )}
-          {nextTest && nextTest.access === "locked" && exam && (
-            <Link className="button-primary" href={`/test-series/${exam.slug}`}>
-              Unlock Tests 2–{plannedTestsFor(exam.slug, data.test.subject)} <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          )}
+          {exam && (nextTest ? nextTest.access === "locked" : data.test.testNumber === 1) &&
+            (paymentsEnabled() ? (
+              <Link className="button-primary" href={`/test-series/${exam.slug}`}>
+                Unlock Tests 2–{plannedTestsFor(exam.slug, data.test.subject)} <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            ) : (
+              // Enrolment isn't open yet, so the useful step is a one-tap waitlist signup, not a page you can't pay on.
+              catalog && (
+                <NotifyButton
+                  exam={exam.slug}
+                  email={catalog.student.email}
+                  source="result"
+                  label={`Notify me when Tests 2–${plannedTestsFor(exam.slug, data.test.subject)} open`}
+                />
+              )
+            ))}
           {otherFree.slice(0, 3).map((t) => (
             <Link key={t.testId} className="student-secondary" href={`/student/tests/${t.testId}`}>
               Free {t.subject && isSubjectId(t.subject) ? SUBJECT_NAMES[t.subject] : t.title} test

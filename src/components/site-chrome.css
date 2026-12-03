@@ -99,9 +99,18 @@
   color: white;
   text-decoration: none;
 }
+/* Menu labels never wrap; on small laptops the gaps and type shrink instead. */
+.sh-nav > a,
+.sh-nav .sh-menu-toggle {
+  white-space: nowrap;
+}
 @media (min-width: 1024px) and (max-width: 1199px) {
   .sh-nav {
-    gap: 18px;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .desktop-nav a.sh-cta {
+    padding-inline: 16px;
   }
 }
 

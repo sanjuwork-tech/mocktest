@@ -158,6 +158,30 @@ export const usersTable = pgTable(
     ),
   ],
 );
+/**
+ * What a student told us at sign-up beyond name and email (DPDP: collected for the purposes in the privacy
+ * policy, section "What we collect"). One row per student; a missing row means the profile is not complete yet.
+ * The phone number is self-reported and unverified (no OTP).
+ */
+export const studentProfilesTable = pgTable(
+  "student_profiles",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => usersTable.id, { onDelete: "cascade" }),
+    phone: text("phone").notNull(),
+    state: text("state").notNull(),
+    exams: text("exams").array().notNull(),
+    cuetSubjects: text("cuet_subjects").array().default(sql`'{}'::text[]`).notNull(),
+    createdAt: created(),
+    updatedAt: instant("updated_at").defaultNow().notNull(),
+  },
+  (t) => [
+    check("student_profiles_phone_valid", sql`${t.phone} ~ '^[6-9][0-9]{9}$'`),
+    check("student_profiles_exams_valid", sql`cardinality(${t.exams}) > 0 and ${t.exams} <@ array['cuet-ug','iiser-iat','niser-nest','comedk']::text[]`),
+  ],
+);
+
 export const sessionsTable = pgTable(
   "sessions",
   {

@@ -114,6 +114,85 @@
   box-shadow: 0 8px 24px rgb(7 26 77 / 0.08);
   overflow: hidden;
 }
+.hp-stack {
+  display: grid;
+}
+.hp-slide {
+  grid-area: 1 / 1;
+  border-top: 4px solid var(--exam-color);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+.hp-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease;
+}
+.hp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.hp-pause {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: white;
+  color: var(--navy);
+  cursor: pointer;
+}
+.hp-dots {
+  display: flex;
+  gap: 4px;
+}
+.hp-dot {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.hp-dot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--exam-color);
+  border-radius: 50%;
+  background: white;
+}
+.hp-dot[aria-pressed="true"]::before {
+  background: var(--exam-color);
+}
+.hp-cta {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--exam-color);
+  text-decoration: none;
+}
+.hp-cta:hover {
+  text-decoration: underline;
+}
+.hp-pause:focus-visible,
+.hp-dot:focus-visible,
+.hp-cta:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hp-slide,
+  .hp-slide.is-active {
+    transition: none;
+  }
+}
 .hp-bar {
   display: flex;
   align-items: center;

@@ -15,6 +15,11 @@ export function mockGoogleLoginAllowed() {
   );
 }
 
+/** Show "Continue with Google" only when real OAuth credentials are set (never the dev mock). */
+export function googleLoginEnabled() {
+  return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+}
+
 export function getGoogleOAuthUrl(origin: string, state: string) {
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const redirectUri = `${origin}/api/auth/google/callback`;

@@ -7,6 +7,8 @@ import { requireDb } from "@/db/client";
 import { usersTable, auditLogTable, sessionsTable } from "@/db/schema";
 import { hashPassword, normalizeEmail, tokenHash } from "@/server/security";
 import { consentRecord, signupConsentSchema } from "@/app/privacy/legal";
+import { profileSchema } from "@/lib/student-profile";
+import { saveProfile } from "@/server/student-profile";
 
 export const runtime = "nodejs";
 
@@ -15,6 +17,7 @@ const registerSchema = z.object({
   email: z.string().email("Please provide a valid email address.").max(200),
   password: z.string().min(8, "Password must be at least 8 characters.").max(128),
   consent: signupConsentSchema,
+  profile: profileSchema,
 });
 
 export async function POST(request: Request) {
@@ -24,9 +27,10 @@ export async function POST(request: Request) {
     const body = await readJson(request, 16384);
     const parsed = registerSchema.safeParse(body);
     if (!parsed.success) {
-      const consentIssue = parsed.error.issues.find((issue) => issue.path[0] === "consent");
+      // Show the first specific problem (consent, profile or field) rather than a generic message.
+      const issue = parsed.error.issues[0];
       return json({
-        error: consentIssue?.message ?? "Invalid registration data.",
+        error: issue?.message ?? "Invalid registration data.",
         details: parsed.error.issues,
       }, 400);
     }
@@ -77,6 +81,7 @@ export async function POST(request: Request) {
         entityId: created.id,
         details: { consent },
       });
+      await saveProfile(tx, created.id, parsed.data.profile);
       return created;
     });
 

@@ -7,6 +7,8 @@ import {
   publishedTests,
   studentAttempts,
 } from "@/server/student-tests";
+import { getProfile } from "@/server/student-profile";
+import { isGuestEmail } from "@/lib/guest";
 
 export const runtime = "nodejs";
 
@@ -14,9 +16,11 @@ export const runtime = "nodejs";
 export async function GET() {
   try {
     const student = await requireStudent();
-    const [tests, products] = await Promise.all([
+    const guest = isGuestEmail(student.email);
+    const [tests, products, profile] = await Promise.all([
       publishedTests(),
       activeProductIds(student.userId),
+      guest ? null : getProfile(student.userId),
     ]);
     let attempts = await studentAttempts(student.userId);
 
@@ -31,7 +35,14 @@ export async function GET() {
     for (const a of attempts) if (!latestByTest.has(a.testId)) latestByTest.set(a.testId, a);
 
     return json({
-      student: { name: student.name, email: student.email },
+      // Guests have no profile to complete; for accounts, false shows the "add your details" prompt.
+      student: {
+        name: student.name,
+        email: student.email,
+        profileComplete: guest ? null : Boolean(profile),
+        exams: profile?.exams ?? [],
+        cuetSubjects: profile?.cuetSubjects ?? [],
+      },
       tests: tests.map((t) => {
         const latest = latestByTest.get(t.testId);
         return {

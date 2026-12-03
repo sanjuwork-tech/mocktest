@@ -1427,3 +1427,92 @@
 .practice-plan-grid {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
+
+/* One-tap "notify me when enrolment opens" (results page and dashboard). */
+.notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+.notify-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: #eaf6e4;
+  color: var(--ok);
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.notify-error {
+  flex-basis: 100%;
+  color: var(--bad);
+  font-size: 14px;
+}
+
+/* Profile: chips for exams and CUET subjects; the prompt on the dashboard. */
+.profile-fieldset {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.profile-fieldset legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+.profile-fieldset small {
+  color: #55607d;
+}
+.profile-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.student-login-card .profile-chip {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.student-login-card .profile-chip:has(input:checked) {
+  border-color: var(--blue);
+  background: #edf2ff;
+  color: var(--navy);
+}
+.student-login-card .profile-chip:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.student-login-card .profile-chip input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.profile-card {
+  max-width: 640px;
+  margin-inline: auto;
+}
+.student-profile-prompt {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #edf2ff;
+  color: var(--navy);
+}

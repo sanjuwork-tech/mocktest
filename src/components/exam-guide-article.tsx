@@ -6,6 +6,7 @@ import {
   type OfficialLink,
   type ExamGuide,
 } from "@/data/exams";
+import { AdmissionDiagram, PatternDiagrams } from "./exam-diagrams";
 import "./guide-page.css";
 import "./exam-guide-article.css";
 
@@ -95,6 +96,8 @@ export function ExamGuideArticle({
           {exam.seats && <p className="mt-3">{exam.seats}</p>}
         </section>
 
+        <PatternDiagrams slug={exam.slug} />
+
         <section className="next-cycle-panel" aria-labelledby={`${exam.slug}-next`}>
           <h3 id={`${exam.slug}-next`}>{exam.nextCycle.title}</h3>
           <ul>
@@ -115,6 +118,8 @@ export function ExamGuideArticle({
           </ul>
           <p className="mt-3">{exam.opportunity}</p>
         </section>
+
+        <AdmissionDiagram slug={exam.slug} />
 
         <div className="guide-facts">
           <section>

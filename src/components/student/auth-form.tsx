@@ -4,6 +4,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, BookOpenCheck, ChartNoAxesCombined, Loader2, ShieldCheck } from "lucide-react";
 import { api } from "./api";
+import { EMPTY_PROFILE, ProfileFields, type ProfileValue } from "./profile-fields";
+import { ConsentFields } from "./consent-fields";
+import { MAX_CUET_SUBJECTS } from "@/lib/student-profile";
 import "./auth-consent.css";
 
 const GOOGLE_ERRORS: Record<string, string> = {
@@ -18,7 +21,7 @@ function safeNext(next: string | null) {
   return next && next.startsWith("/") && !next.startsWith("//") ? next : "/student";
 }
 
-export function StudentAuthForm({ guestEnabled = false }: { guestEnabled?: boolean }) {
+export function StudentAuthForm({ guestEnabled = false, googleEnabled = false }: { guestEnabled?: boolean; googleEnabled?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get("next"));
@@ -32,12 +35,17 @@ export function StudentAuthForm({ guestEnabled = false }: { guestEnabled?: boole
   const [ageBasis, setAgeBasis] = useState<"" | "adult" | "guardian">("");
   const [guardianEmail, setGuardianEmail] = useState("");
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [profile, setProfile] = useState<ProfileValue>(EMPTY_PROFILE);
   const [busy, setBusy] = useState(false);
   const errorCode = params.get("error");
   const [error, setError] = useState(errorCode ? (GOOGLE_ERRORS[errorCode] ?? GOOGLE_ERRORS.google_failed) : "");
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
+    // Checkbox groups can't use the browser's "required"; catch the two easy misses before a round trip.
+    if (mode === "register" && profile.exams.length === 0) return setError("Choose at least one exam you're preparing for.");
+    if (mode === "register" && profile.exams.includes("cuet-ug") && profile.cuetSubjects.length === 0)
+      return setError(`Choose your CUET subjects (up to ${MAX_CUET_SUBJECTS}).`);
     setBusy(true);
     setError("");
     try {
@@ -50,6 +58,7 @@ export function StudentAuthForm({ guestEnabled = false }: { guestEnabled?: boole
                 email,
                 password,
                 consent: { ageBasis, guardianEmail: ageBasis === "guardian" ? guardianEmail : undefined, acceptTerms },
+                profile,
               }
             : { email, password },
       });
@@ -137,58 +146,16 @@ export function StudentAuthForm({ guestEnabled = false }: { guestEnabled?: boole
               />
               {registering && <small>At least 8 characters.</small>}
             </label>
+            {registering && <ProfileFields value={profile} onChange={setProfile} />}
             {registering && (
-              <fieldset className="consent-fieldset">
-                <legend>Your age</legend>
-                <label className="consent-choice">
-                  <input
-                    type="radio"
-                    name="ageBasis"
-                    value="adult"
-                    checked={ageBasis === "adult"}
-                    onChange={() => setAgeBasis("adult")}
-                    required
-                  />
-                  <span>I am 18 or older.</span>
-                </label>
-                <label className="consent-choice">
-                  <input
-                    type="radio"
-                    name="ageBasis"
-                    value="guardian"
-                    checked={ageBasis === "guardian"}
-                    onChange={() => setAgeBasis("guardian")}
-                  />
-                  <span>I am under 18, and my parent or guardian agrees to this account.</span>
-                </label>
-                {ageBasis === "guardian" && (
-                  <label className="consent-guardian">
-                    Parent or guardian&apos;s email
-                    <input
-                      type="email"
-                      value={guardianEmail}
-                      onChange={(e) => setGuardianEmail(e.target.value)}
-                      autoComplete="off"
-                      required
-                      maxLength={200}
-                      aria-describedby="guardian-email-help"
-                    />
-                    <small id="guardian-email-help">
-                      We keep this with your consent record so we can confirm with them. Please show them our{" "}
-                      <Link href="/privacy#children">Privacy Policy</Link>.
-                    </small>
-                  </label>
-                )}
-              </fieldset>
-            )}
-            {registering && (
-              <label className="consent-choice consent-terms">
-                <input type="checkbox" checked={acceptTerms} onChange={(e) => setAcceptTerms(e.target.checked)} required />
-                <span>
-                  I agree to the <Link href="/terms">Terms</Link> and have read the{" "}
-                  <Link href="/privacy">Privacy Policy</Link>, including how my test answers are used.
-                </span>
-              </label>
+              <ConsentFields
+                ageBasis={ageBasis}
+                setAgeBasis={setAgeBasis}
+                guardianEmail={guardianEmail}
+                setGuardianEmail={setGuardianEmail}
+                acceptTerms={acceptTerms}
+                setAcceptTerms={setAcceptTerms}
+              />
             )}
             {error && (
               <p className="student-warning" role="alert">
@@ -200,6 +167,15 @@ export function StudentAuthForm({ guestEnabled = false }: { guestEnabled?: boole
               {registering ? "Create account & continue" : "Sign in"} {!busy && <ArrowRight size={18} />}
             </button>
           </form>
+          {googleEnabled && !upgrading && (
+            <div className="guest-option">
+              <span>or</span>
+              <a className="student-secondary" href="/api/auth/google">
+                Continue with Google
+              </a>
+              <small>We&apos;ll ask for your exams, phone and state once, after you sign in.</small>
+            </div>
+          )}
           {guestEnabled && !upgrading && (
             <div className="guest-option">
               <span>or</span>

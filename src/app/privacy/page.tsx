@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
         <section id="short-version" aria-labelledby="pp-short">
           <h2 id="pp-short">1. The short version</h2>
           <ul>
-            <li>We collect only what we need to run your practice tests: your name, email, a scrambled (hashed) password and your test answers.</li>
+            <li>We collect only what we need to run your practice tests: your name, email, a scrambled (hashed) password, the exams and CUET subjects you are preparing for, your mobile number and state, and your test answers.</li>
             <li>We ask for your consent when you create an account. If you are under 18, your parent or guardian must agree too.</li>
             <li>We don’t sell your data, show ads, or track you on other websites. We use only the cookies needed to keep you signed in.</li>
             <li>You can ask to see, correct or delete your data at any time by emailing <a href={`mailto:${mail}`}>{mail}</a>.</li>
@@ -73,6 +73,22 @@ export default function PrivacyPolicyPage() {
               <dd>
                 Your name, email address and password. We never store the password itself, only a one-way scrambled
                 version (an scrypt hash). We also record when the account was created and updated.
+              </dd>
+            </div>
+            <div id="profile-data">
+              <dt>Your exams, mobile number and state</dt>
+              <dd>
+                When you create an account (or, if you sign in with Google, straight after your first sign-in) we
+                ask which exams you are preparing for, your CUET UG subjects if you chose CUET, a 10-digit mobile
+                number and your state. We do not check the number with an OTP. You can change these at any time on
+                the “Your details” page.
+              </dd>
+            </div>
+            <div>
+              <dt>Google sign-in</dt>
+              <dd>
+                If you sign in with Google, Google tells us your name, email address, a Google account ID and the
+                link to your profile picture. We do not get your Google password or any other Google data.
               </dd>
             </div>
             <div>
@@ -144,14 +160,14 @@ export default function PrivacyPolicyPage() {
             <div>
               <dt>Payments (not open yet)</dt>
               <dd>
-                Paid test series are not on sale yet. When they open, we will keep your name, email, phone number (if
-                you give it), what you bought, the amount and the payment status and reference. Card, UPI and bank
+                Paid test series are not on sale yet. When they open, we will keep your name, email, mobile number,
+                what you bought, the amount and the payment status and reference. Card, UPI and bank
                 details go straight to our payment provider; we never see or store them.
               </dd>
             </div>
           </dl>
           <p>
-            We do not collect your location, phone contacts, photos, school records, Aadhaar or other ID numbers,
+            Apart from the state you choose, we do not collect your location. We do not collect phone contacts, photos, school records, Aadhaar or other ID numbers,
             and we do not use advertising or social-media tracking tools.
           </p>
         </section>
@@ -162,6 +178,9 @@ export default function PrivacyPolicyPage() {
           <ul>
             <li>to create your account, sign you in and keep it secure;</li>
             <li>to run your tests, save your answers as you go, score them with the exam’s marking scheme and show you your results, solutions and analysis;</li>
+            <li>to show you the tests for your exams and CUET subjects first;</li>
+            <li>to contact you by email or on your mobile number about your account, your tests and the series you asked to hear about (never for advertising, and never shared with other companies for their marketing);</li>
+            <li>to understand, as totals, which exams and states our students come from, so we know which tests to build next;</li>
             <li>to tell waitlist members when the series they chose opens;</li>
             <li>to answer your questions, requests and complaints;</li>
             <li>to prevent abuse, investigate problems and keep the records the law asks us to keep;</li>
@@ -260,6 +279,10 @@ export default function PrivacyPolicyPage() {
             <div>
               <dt>Student account and test history</dt>
               <dd>While your account is in use. If you have not signed in for 2 years, we delete the account and its tests. Once we send email, we will warn you at least 48 hours before.</dd>
+            </div>
+            <div>
+              <dt>Your exams, mobile number and state</dt>
+              <dd>Kept with your account and deleted with it. When you change them, the old values are replaced.</dd>
             </div>
             <div>
               <dt>Guest accounts</dt>

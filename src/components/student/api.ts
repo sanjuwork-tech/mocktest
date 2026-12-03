@@ -45,7 +45,7 @@ export type CatalogTest = {
 };
 
 export type Catalog = {
-  student: { name: string; email: string };
+  student: { name: string; email: string; profileComplete?: boolean | null; exams?: string[]; cuetSubjects?: string[] };
   tests: CatalogTest[];
   recentAttempts: {
     attemptId: string;

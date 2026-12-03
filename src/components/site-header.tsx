@@ -115,7 +115,7 @@ export function SiteHeader() {
 
             <DropMenu
               id="sh-tools-menu"
-              label="Predictors"
+              label="JEE & NEET predictors"
               items={TOOL_ITEMS}
               active={pathname.startsWith("/tools")}
               pathname={pathname}
@@ -168,7 +168,7 @@ export function SiteHeader() {
                 ))}
               </ul>
               <p className="sh-mobile-label" id="sh-mobile-tools">
-                Rank and college predictors
+                JEE and NEET predictors
               </p>
               <ul aria-labelledby="sh-mobile-tools" className="sh-mobile-group">
                 {TOOL_ITEMS.map((item) => (

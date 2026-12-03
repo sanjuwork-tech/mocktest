@@ -13,6 +13,8 @@ import {
 } from "@/lib/exams/catalog";
 import { api, type Catalog, type CatalogTest } from "./api";
 import { StudentShell } from "./shell";
+import { NotifyButton } from "./notify-button";
+import { paymentsEnabled } from "@/data/catalog";
 
 export function StudentDashboard() {
   return (
@@ -30,7 +32,12 @@ function DashboardContent() {
 
   useEffect(() => {
     api<Catalog>("/api/student/catalog")
-      .then(setCatalog)
+      .then((data) => {
+        setCatalog(data);
+        // Open on the first exam the student said they're preparing for.
+        const first = data.student.exams?.find((e): e is ExamSlug => (EXAM_SLUGS as readonly string[]).includes(e));
+        if (first) setExam(first);
+      })
       .catch((e: Error) => setError(e.message));
   }, []);
 
@@ -51,6 +58,7 @@ function DashboardContent() {
   const inProgress = catalog.recentAttempts.find((a) => a.status === "in_progress");
   const firstName = catalog.student.name.split(" ")[0];
   const examDef = EXAMS[exam];
+  const mine = exam === "cuet-ug" ? (catalog.student.cuetSubjects ?? []) : [];
 
   return (
     <>
@@ -70,6 +78,17 @@ function DashboardContent() {
           </Link>
         )}
       </section>
+      {catalog.student.profileComplete === false && (
+        <p className="notify-row student-profile-prompt">
+          <span>
+            Tell us which exams and CUET subjects you&apos;re preparing for, so we show the right tests first. Our{" "}
+            <Link href="/privacy#profile-data">Privacy Policy</Link> was updated on 2 December 2026 to cover these details.
+          </span>
+          <Link href="/student/profile" className="student-secondary">
+            Add your details
+          </Link>
+        </p>
+      )}
 
       <div className="exam-tabs" role="tablist" aria-label="Exams">
         {EXAM_SLUGS.map((slug) => (
@@ -97,7 +116,10 @@ function DashboardContent() {
             the real exam.
           </p>
           <div className="student-subject-grid">
-            {examDef.subjects.map((id) => {
+            {/* The student's own CUET subjects first, then the rest in the usual order. */}
+            {[...examDef.subjects]
+              .sort((a, b) => Number(mine.includes(b)) - Number(mine.includes(a)))
+              .map((id) => {
               const tests = testsFor(exam, id);
               const done = tests.filter((t) => t.latestAttempt && t.latestAttempt.status !== "in_progress").length;
               return (
@@ -107,7 +129,10 @@ function DashboardContent() {
                   style={{ borderTopColor: SUBJECT_DETAILS[id].color }}
                   onClick={() => setSubject(id)}
                 >
-                  <small>CUET code {SUBJECT_DETAILS[id].code}</small>
+                  <small>
+                    CUET code {SUBJECT_DETAILS[id].code}
+                    {mine.includes(id) && <span className="badge-free"> Your subject</span>}
+                  </small>
                   <strong>{SUBJECT_NAMES[id]}</strong>
                   <span className="student-muted">
                     {tests.length} of {plannedTestsFor(exam, id)} tests available
@@ -128,6 +153,7 @@ function DashboardContent() {
           tests={testsFor(exam, subject)}
           onBack={subject ? () => setSubject(null) : undefined}
           exam={exam}
+          email={catalog.student.email}
         />
       )}
 
@@ -165,12 +191,14 @@ function TestList({
   tests,
   onBack,
   exam,
+  email,
 }: {
   title: string;
   planned: number;
   tests: CatalogTest[];
   onBack?: () => void;
   exam: ExamSlug;
+  email: string;
 }) {
   const byNumber = new Map(tests.map((t) => [t.testNumber, t]));
   const hasLocked = tests.some((t) => t.access === "locked");
@@ -193,6 +221,15 @@ function TestList({
           Tests for this exam are being prepared. We&apos;ll add them here as soon as each paper is reviewed.
         </p>
       )}
+      {hasLocked && (
+        <div className="notify-row">
+          <p className="student-muted">
+            Locked tests are part of the {EXAMS[exam].shortName} series. Test 1 is always free.
+            {!paymentsEnabled() && " Enrolment hasn't opened yet."}
+          </p>
+          {!paymentsEnabled() && (
+            <NotifyButton exam={exam} email={email} source="dashboard" label="Notify me when enrolment opens" className="student-secondary" />
+          )}
       <ol className="test-list">
         {Array.from({ length: planned }, (_, i) => i + 1).map((n) => {
           const test = byNumber.get(n);
@@ -224,9 +261,13 @@ function TestList({
                 )}
               </span>
               {test.access === "locked" ? (
-                <Link href={`/test-series/${exam}`} className="student-text-button">
-                  Unlock <ArrowRight size={15} />
-                </Link>
+                paymentsEnabled() ? (
+                  <Link href={`/test-series/${exam}`} className="student-text-button">
+                    Unlock <ArrowRight size={15} />
+                  </Link>
+                ) : (
+                  <span className="student-muted">Opens with enrolment</span>
+                )
               ) : attempt?.status === "in_progress" ? (
                 <Link href={`/student/exam/${attempt.attemptId}`} className="student-text-button">
                   Resume <ArrowRight size={15} />
@@ -240,10 +281,7 @@ function TestList({
           );
         })}
       </ol>
-      {hasLocked && (
-        <p className="student-muted">
-          Locked tests are part of the {EXAMS[exam].shortName} series. Test 1 is always free.
-        </p>
+        </div>
       )}
     </section>
   );
